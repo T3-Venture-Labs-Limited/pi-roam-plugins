@@ -1,0 +1,76 @@
+/* Studio's page: its row of pages, the jobs, placeholders. Prefix `sv-`. */
+
+/* A button of the page's own starts bare; one of Pi's has its class before the page's and keeps its look. */
+:where(.sv-page, .sv-pop, .stk-popover, .svs-lb) button:where([class^='sv'], [class^='stk-'], :not([class])) { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: start; }
+:where(.sv-page, .sv-pop, .stk-popover, .svs-lb) button:where([class^='sv'], [class^='stk-']):disabled { cursor: default; }
+
+.sv-page {
+  --sv-seg-bg: color-mix(in srgb, var(--semantic-color-text-primary) 7%, transparent);
+  --sv-row-active: color-mix(in srgb, var(--semantic-color-text-primary) 8%, transparent);
+  --sv-faint: var(--semantic-color-text-secondary);
+  container: sv / inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--semantic-color-background-canvas);
+  color: var(--semantic-color-text-primary);
+  font-size: var(--semantic-typography-ui-secondary-font-size);
+  line-height: 24px;
+}
+.sv-page :focus-visible, .sv-pop :focus-visible { outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring); outline-offset: 1px; }
+
+/* ---------- the row of pages ---------- */
+.sv-top { flex: none; display: flex; align-items: center; gap: 0 16px; padding-inline: 12px; border-block-end: 1px solid var(--semantic-color-border-secondary); min-width: 0; }
+.sv-dock { flex: 0 1 auto; min-width: 0; }
+.sv-dock-list { overflow-x: auto; scrollbar-width: none; border: 0; gap: 20px; }
+.sv-dock-list::-webkit-scrollbar { display: none; }
+.sv-dock-item { display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; }
+.sv-dock-mark { inset-block-end: 0; block-size: 2px; background: var(--semantic-color-text-primary); }
+.sv-top-end { margin-inline-start: auto; flex: 0 1 auto; display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
+.sv-scope { min-width: 0; max-width: 240px; }
+.sv-quiet { color: var(--semantic-color-text-primary); }
+.sv-anchor { display: inline-flex; flex: none; }
+.sv-spin { animation: sv-spin 1s linear infinite; }
+@keyframes sv-spin { to { transform: rotate(360deg); } }
+@keyframes sv-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+/* ---------- outlet + placeholder ---------- */
+.sv-outlet { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.sv-placeholder { margin: auto; padding: 32px; text-align: center; color: var(--semantic-color-text-secondary); }
+.sv-placeholder h2 { margin: 0 0 4px; font-size: var(--semantic-typography-heading-app-6-font-size); line-height: 28px; font-weight: 600; color: var(--semantic-color-text-primary); }
+.sv-placeholder p { margin: 0; }
+
+/* ---------- popover cards (the kit Popover portals them to <body>: no .sv-page ancestor, so every rule here stands alone) ---------- */
+.sv-pop { --sv-seg-bg: color-mix(in srgb, var(--semantic-color-text-primary) 7%, transparent); --sv-faint: var(--semantic-color-text-secondary); display: block; }
+.sv-pop-jobs { width: 360px; }
+.sv-pop-head { padding: 8px 10px 6px; font-size: var(--semantic-typography-ui-tertiary-font-size); line-height: 16px; font-weight: 500; color: var(--sv-faint); }
+.sv-pop-head--row { display: flex; align-items: center; justify-content: space-between; }
+.sv-pop-hint { margin: 0; padding: 6px 10px 8px; font-size: var(--semantic-typography-ui-tertiary-font-size); line-height: 18px; color: var(--sv-faint); }
+.sv-pop-hint.is-bad { color: var(--semantic-color-text-negative); }
+
+.sv-job { display: flex; align-items: center; gap: 4px; padding: 2px 4px 2px 0; border-radius: var(--semantic-dimension-radius-medium); }
+.sv-job:hover { background: var(--semantic-color-background-fill-ghost-neutral-hover); }
+.sv-job.is-done { opacity: .9; }
+.sv-job-body { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 4px 6px 4px 8px; border-radius: var(--semantic-dimension-radius-medium); }
+.sv-job-thumb { width: 40px; height: 40px; border-radius: var(--semantic-dimension-radius-medium); object-fit: cover; flex: none; background: var(--sv-seg-bg); }
+.sv-job-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sv-job-t { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-job-s { font-size: var(--semantic-typography-ui-tertiary-font-size); color: var(--sv-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-job-s.is-bad { color: var(--semantic-color-text-negative); }
+.sv-bar { display: block; height: 3px; border-radius: var(--semantic-dimension-radius-small); background: var(--semantic-color-border-secondary); overflow: hidden; margin-top: 5px; }
+.sv-bar > i { display: block; height: 100%; border-radius: var(--semantic-dimension-radius-small); background: var(--semantic-color-focus-ring); }
+.sv-bar.is-indeterminate > i { width: 40%; animation: sv-indeterminate 1.4s ease-in-out infinite; }
+
+/* ---------- where it doesn't fit in one row ---------- */
+@container sv (max-width: 920px) {
+  .sv-top { flex-wrap: wrap; padding-block-end: 4px; }
+  .sv-dock { flex: 1 0 100%; }
+  .sv-top-end { flex: 1; }
+  .sv-scope { margin-inline-end: auto; max-width: 60cqi; }
+}
+@media (max-width: 640px) { .sv-pop-jobs { width: calc(100vw - 24px); } }
+@media (prefers-reduced-motion: reduce) { .sv-spin, .sv-bar.is-indeterminate > i { animation: none; } }

@@ -1,0 +1,955 @@
+/*
+ * OpenSpec's views: beside a session's chat, in the app, and the changes pinned above a chat's message box. Elanor's
+ * tokens only, so a theme's colours reach all of it. What is written or done stays quiet; what is missing stands out.
+ */
+
+/* The frames */
+
+.pane {
+	container: openspec / inline-size;
+	flex: 1 1 0;
+	min-block-size: 0;
+	min-inline-size: 0;
+	overflow-y: auto;
+	/* A scrollbar that comes or goes would make everything narrower or wider. */
+	scrollbar-gutter: stable;
+	/* Room for a card's focus ring at the scrolling box's edges. */
+	padding: 2px 2px var(--semantic-dimension-space-padding-xx-large);
+	margin: -2px;
+}
+
+/* A phone's view goes to the screen's edges: the text keeps off them. */
+.pane[data-narrow] {
+	margin: 0;
+	padding-block-start: var(--semantic-dimension-space-padding-small);
+	padding-inline: var(--semantic-dimension-space-padding-x-large);
+}
+
+.home {
+	margin-block-end: var(--semantic-dimension-space-gap-small);
+}
+
+.app {
+	container: openspec / inline-size;
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	inline-size: 100%;
+	max-inline-size: 64rem;
+	margin-inline: auto;
+	padding-block: var(--semantic-dimension-space-padding-large) 5rem;
+}
+
+.view {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	min-inline-size: 0;
+}
+
+.change {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	inline-size: 100%;
+	max-inline-size: 48rem;
+	margin-inline: auto;
+	min-inline-size: 0;
+}
+
+/* Heads */
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+}
+
+.head > :first-child {
+	flex: 1 1 0;
+	min-inline-size: 0;
+}
+
+.headEnd {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.appHead {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.appHead > a {
+	align-self: flex-start;
+}
+
+.title,
+.appTitle,
+.changeTitle,
+.projectName,
+.groupTitle {
+	margin: 0;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	font: var(--semantic-typography-heading-app-6);
+	color: var(--semantic-color-text-primary);
+}
+
+.appTitle {
+	font: var(--semantic-typography-heading-app-3);
+	letter-spacing: var(--semantic-typography-heading-app-3-letter-spacing);
+}
+
+.changeTitle {
+	font: var(--semantic-typography-heading-app-4);
+	letter-spacing: var(--semantic-typography-heading-app-4-letter-spacing);
+	text-wrap: balance;
+}
+
+.quiet,
+.quietLine,
+.good {
+	margin: 0;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	overflow-wrap: anywhere;
+}
+
+.quietLine {
+	margin-block-start: var(--semantic-dimension-space-gap-xx-small);
+}
+
+.good {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	color: var(--semantic-color-text-primary);
+}
+
+.warning {
+	padding: var(--semantic-dimension-space-padding-medium) var(--semantic-dimension-space-padding-large);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-fill-secondary-warning);
+	color: var(--semantic-color-text-on-secondary-fill-warning);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+.warning :is(p, ul) {
+	margin: 0;
+}
+
+.warning > * + * {
+	margin-block-start: var(--semantic-dimension-space-gap-x-small);
+}
+
+.warning ul {
+	padding-inline-start: 1.25rem;
+}
+
+/* The lists' switch and filter: one row where there is room. */
+
+.toolbar {
+	min-inline-size: 0;
+}
+
+.toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.filter {
+	flex: 1 1 9rem;
+	min-inline-size: 0;
+	max-inline-size: 20rem;
+	min-block-size: 2rem;
+	box-sizing: border-box;
+	padding: 0 var(--semantic-dimension-space-padding-small);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-surface);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+}
+
+.filter::placeholder {
+	color: var(--semantic-color-text-secondary);
+}
+
+.filter:focus-visible,
+.cardMain:focus-visible,
+.pinMain:focus-visible,
+.spec:focus-visible,
+.file:focus-visible,
+.link:focus-visible,
+.linkQuiet:focus-visible,
+.groupHead:focus-visible,
+.folded > summary:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 1px;
+}
+
+/* A project in the app */
+
+.project {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+	padding-block-start: var(--semantic-dimension-space-padding-large);
+}
+
+.projectHead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--semantic-dimension-space-gap-xx-small) var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+}
+
+.path {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	font: var(--semantic-typography-code-secondary);
+	color: var(--semantic-color-text-secondary);
+	overflow-wrap: anywhere;
+}
+
+.link,
+.linkQuiet {
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.link:hover,
+.linkQuiet:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.linkQuiet {
+	flex: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* Cards */
+
+.cards {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--semantic-dimension-space-gap-small);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@container openspec (min-width: 44rem) {
+	.cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.card {
+	--openspec-card-padding: var(--semantic-dimension-space-padding-large);
+
+	position: relative;
+	display: flex;
+	min-inline-size: 0;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+	transition: border-color 120ms ease;
+}
+
+.card:hover {
+	border-color: var(--semantic-color-border-primary);
+}
+
+.card[data-pinned] {
+	border-color: var(--semantic-color-border-information);
+}
+
+.cardMain {
+	display: flex;
+	flex: 1 1 auto;
+	gap: var(--semantic-dimension-space-gap-medium);
+	min-inline-size: 0;
+	padding: var(--openspec-card-padding);
+	border: 0;
+	border-radius: inherit;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	cursor: pointer;
+}
+
+.cardBody {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-inline-size: 0;
+}
+
+.cardTop {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-xx-small) var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+	min-block-size: 1.25rem;
+}
+
+/* The pin's place at the card's corner. */
+.card[data-with-pin] .cardTop {
+	padding-inline-end: 1.75rem;
+}
+
+.cardPin {
+	position: absolute;
+	inset-block-start: calc(var(--openspec-card-padding) - 0.25rem);
+	inset-inline-end: calc(var(--openspec-card-padding) - 0.25rem);
+}
+
+.cardPin[aria-pressed="true"] {
+	color: var(--semantic-color-text-information);
+}
+
+.cardTitle {
+	font: var(--semantic-typography-ui-primary);
+	font-weight: 600;
+	overflow-wrap: anywhere;
+	text-wrap: pretty;
+}
+
+.cardFoot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-xx-small) var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+}
+
+.cardFoot:empty {
+	display: none;
+}
+
+.idTag {
+	flex: none;
+	padding: 0 0.4em;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-secondary);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-code-secondary);
+	font-size: 0.75rem;
+	line-height: 1.25rem;
+	white-space: nowrap;
+}
+
+.count {
+	flex: none;
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+	color: var(--semantic-color-text-secondary);
+	white-space: nowrap;
+}
+
+.worktree {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25em;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.worktree > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.worktree svg {
+	flex: none;
+	inline-size: 0.875rem;
+	block-size: 0.875rem;
+}
+
+.attention {
+	padding: 0 0.5em;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-fill-secondary-warning);
+	color: var(--semantic-color-text-on-secondary-fill-warning);
+	font: var(--semantic-typography-ui-secondary);
+	font-size: 0.75rem;
+	line-height: 1.25rem;
+}
+
+.attention[data-kind="finished"] {
+	background: var(--semantic-color-background-fill-secondary-positive);
+	color: var(--semantic-color-text-primary);
+}
+
+/* Progress: a ring on a card, a bar on a change's page and above the message box */
+
+.ring {
+	flex: none;
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	fill: none;
+	stroke-width: 3;
+}
+
+.ringTrack {
+	stroke: var(--semantic-color-background-fill-secondary);
+}
+
+.ring[data-none] .ringTrack {
+	stroke: var(--semantic-color-border-secondary);
+	stroke-width: 1.5;
+	stroke-dasharray: 3 3;
+}
+
+.ringFill {
+	stroke: var(--semantic-color-background-fill-data-viz-100);
+	stroke-linecap: round;
+	transition: stroke-dasharray 300ms ease;
+}
+
+.ring[data-complete] .ringFill {
+	stroke: var(--semantic-color-icon-positive);
+}
+
+.ringCheck {
+	stroke: var(--semantic-color-icon-positive);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.ringText {
+	fill: var(--semantic-color-text-primary);
+	stroke: none;
+	font: var(--semantic-typography-ui-secondary);
+	font-size: 11px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.bar {
+	display: block;
+	flex: 1 1 auto;
+	min-inline-size: 0;
+}
+
+.barTrack {
+	block-size: 0.375rem;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.barFill {
+	border-radius: inherit;
+}
+
+.bar[data-complete] .barFill {
+	background: var(--semantic-color-icon-positive);
+}
+
+/* A change's files and their states */
+
+.artifacts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-xx-small) var(--semantic-dimension-space-gap-small);
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.artifacts[data-short] {
+	flex-wrap: nowrap;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.artifact {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	white-space: nowrap;
+}
+
+.artifact:is([data-state="ready"], [data-state="blocked"], [data-state="empty"]) {
+	color: var(--semantic-color-text-primary);
+}
+
+.mark {
+	flex: none;
+	inline-size: 0.875rem;
+	block-size: 0.875rem;
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.markFill {
+	fill: var(--semantic-color-icon-positive);
+}
+
+.markSign {
+	stroke: var(--semantic-color-background-surface);
+	stroke-width: 1.8;
+}
+
+.markLine {
+	stroke: var(--semantic-color-icon-secondary);
+	stroke-width: 1.5;
+}
+
+.artifacts .mark:is([data-state="ready"], [data-state="blocked"]) .markLine {
+	stroke: var(--semantic-color-border-warning);
+}
+
+.mark[data-state="empty"] .markFill {
+	fill: var(--semantic-color-icon-negative);
+}
+
+.hidden {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* A change's page */
+
+.changeHead {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.slug {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	font: var(--semantic-typography-code-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.slug > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.changeProgress {
+	inline-size: 100%;
+	margin-block-start: var(--semantic-dimension-space-gap-small);
+}
+
+.changeNumbers {
+	display: flex;
+	justify-content: space-between;
+	margin-block-start: var(--semantic-dimension-space-gap-x-small);
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+	color: var(--semantic-color-text-secondary);
+}
+
+.actionsBox,
+.said {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.said:empty {
+	display: none;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.tabs {
+	flex-wrap: wrap;
+	column-gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.tab {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.3em;
+	color: var(--semantic-color-text-secondary);
+	white-space: nowrap;
+}
+
+.tab[data-active] {
+	color: var(--semantic-color-text-primary);
+}
+
+.tabCount {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+}
+
+.files {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+}
+
+.switch {
+	display: inline-flex;
+	align-items: center;
+	align-self: flex-end;
+	gap: var(--semantic-dimension-space-gap-small);
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+/* A group of tasks, and anything else that folds */
+
+.group {
+	min-inline-size: 0;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+}
+
+.groupHead {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-medium);
+	border-radius: inherit;
+	cursor: pointer;
+	list-style: none;
+}
+
+.groupHead::-webkit-details-marker {
+	display: none;
+}
+
+.groupTitle {
+	flex: 1 1 auto;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: 600;
+}
+
+/* Each task is a text of its own (`TaskList`): set as the items of one list. */
+.tasks {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-padding-x-small) var(--semantic-dimension-space-padding-medium)
+		var(--semantic-dimension-space-padding-medium);
+}
+
+.tasks[data-loose] {
+	padding: 0;
+}
+
+/* The boxes show what the file says. */
+.markdown [role="checkbox"] {
+	pointer-events: none;
+}
+
+.folded {
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+
+.folded > summary {
+	padding-block: var(--semantic-dimension-space-padding-small);
+	cursor: pointer;
+	font: var(--semantic-typography-ui-primary);
+	overflow-wrap: anywhere;
+}
+
+.folded[open] {
+	padding-block-end: var(--semantic-dimension-space-padding-medium);
+}
+
+/* Rows of files and specs */
+
+.specs {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.spec,
+.file {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: 100%;
+	min-block-size: 2.25rem;
+	padding: var(--semantic-dimension-space-padding-x-small) var(--semantic-dimension-space-padding-small);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.spec:hover,
+.file:hover {
+	background: var(--semantic-color-background-fill-ghost-hover);
+}
+
+.spec svg,
+.file svg {
+	flex: none;
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	color: var(--semantic-color-icon-secondary);
+}
+
+.spec > span:first-of-type {
+	flex: 1 1 auto;
+}
+
+.fileGroup + .fileGroup {
+	margin-block-start: var(--semantic-dimension-space-gap-small);
+}
+
+.fileFolder {
+	margin: 0;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	font: var(--semantic-typography-code-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+/* A file's text: the interface's own typeface at its own size, headings below the view's title. */
+
+.markdown {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	overflow-wrap: anywhere;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.markdown :is(p, li, td, th, blockquote) {
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+.markdown :is(h1, h2, h3, h4, h5, h6) {
+	margin-block: 1.5em 0.5em;
+	font: var(--semantic-typography-heading-app-6);
+}
+
+.markdown h1 {
+	font: var(--semantic-typography-heading-app-5);
+}
+
+.markdown > :first-child > :first-child {
+	margin-block-start: 0;
+}
+
+.code {
+	margin: 0;
+	overflow-x: auto;
+	font: var(--semantic-typography-code-secondary);
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+/* Where projects are looked for */
+
+.folders {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.folder {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 2.25rem;
+	overflow-wrap: anywhere;
+}
+
+/* Changes pinned to a chat, above its message box and as wide as its frame */
+
+.above {
+	margin-inline: calc(-1 * var(--transcript-composer-hang-inset, 0px));
+}
+
+/* An on-screen keyboard leaves no room for more than the message box. */
+.above:has(+ [data-keyboard-up]) {
+	display: none;
+}
+
+.pinned {
+	container: openspec-pins / inline-size;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+}
+
+.pinned > button {
+	align-self: center;
+	margin-block-end: var(--semantic-dimension-space-gap-x-small);
+}
+
+.pins {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pin {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-inline-size: 0;
+	padding-inline-end: var(--semantic-dimension-space-padding-small);
+}
+
+.pin + .pin {
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.pinMain {
+	display: grid;
+	flex: 1 1 auto;
+	grid-template-columns: minmax(0, 1fr) 9rem auto;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small) var(--semantic-dimension-space-gap-medium);
+	min-inline-size: 0;
+	min-block-size: 2.25rem;
+	padding: var(--semantic-dimension-space-padding-x-small) var(--semantic-dimension-space-padding-x-large);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: start;
+	cursor: pointer;
+}
+
+.pinMain:disabled {
+	cursor: default;
+}
+
+.pinName {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-inline-size: 0;
+}
+
+.pinName svg {
+	flex: none;
+	inline-size: 1rem;
+	block-size: 1rem;
+	color: var(--semantic-color-icon-secondary);
+}
+
+.pinTitle {
+	overflow: hidden;
+	font: var(--semantic-typography-ui-secondary);
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pinMain:not(:disabled):hover .pinTitle {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.pinProgress {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+}
+
+.pinProgress .count {
+	min-inline-size: 3.25rem;
+	text-align: end;
+}
+
+.pinFiles {
+	display: flex;
+	justify-content: flex-end;
+}
+
+/* Alone: its name over its bar and its files by name. */
+.pin[data-alone] .pinMain {
+	grid-template-columns: minmax(0, 1fr) auto;
+	padding-block: var(--semantic-dimension-space-padding-small);
+}
+
+.pin[data-alone] .pinName {
+	grid-column: 1 / -1;
+}
+
+/* Several in little room: their files by their marks alone, so the names stay readable. */
+@container openspec-pins (max-width: 44rem) {
+	.pin:not([data-alone]) .artifact > span:not(.hidden) {
+		display: none;
+	}
+}
+
+/* Narrow: the name on a line of its own, over its bar and its files. */
+@container openspec-pins (max-width: 34rem) {
+	.pinMain,
+	.pin[data-alone] .pinMain {
+		grid-template-columns: minmax(0, 1fr) auto;
+		padding-inline-end: 0;
+	}
+
+	.pinName {
+		grid-column: 1 / -1;
+	}
+
+	.pin[data-alone] .artifact > span:not(.hidden) {
+		display: none;
+	}
+}

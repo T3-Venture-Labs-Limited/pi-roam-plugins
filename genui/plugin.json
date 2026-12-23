@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "superdao.genui",
+	"version": "0.1.0",
+	"title": "Generative UI",
+	"description": "The agent answers with live components: tables, charts, forms, quizzes, diagrams, maps and more, drawn in place in the transcript.",
+	"icon": "view_agenda"
+}

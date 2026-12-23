@@ -1,0 +1,35 @@
+Studio for Pi Roam (superdao.studio)
+Copyright 2026 Superdao
+
+This plugin is ohmydsh's Studio 0.2.1 (packages/studio, Apache License 2.0) brought to Pi Roam: its engine, provider
+adapters, page and tests are in core/, changed to run in a process of their own, to reach the page over Pi's links and
+addresses instead of DSH's, to keep keys in Pi's vault, and to file media under Pi's sessions and places. What only DSH
+can do (subscription sign-ins, the old gallery's import, DSH's slots and live push) is left out.
+
+This product is a modified version of dsh-image-gen (Apache License 2.0, see LICENSE). Modified files carry prominent change
+notices through this file and the git history, as Section 4(b) of the Apache License requires.
+
+  dsh-image-gen
+  Copyright 2026 shanliuling and contributors
+  https://github.com/shanliuling/dsh-image-gen
+  Licensed under the Apache License, Version 2.0
+  (the upstream project ships no separate NOTICE file; its copyright statement is kept above and in LICENSE)
+
+Summary of changes made to dsh-image-gen 0.11.2: renamed package, ids, routes, tool names and storage; removed the
+inspiration library, GIF sprite-sheet handling and the Seedream, DashScope, Zhipu and ChatGPT-subscription providers;
+translated the UI and error strings to English; removed the tldraw-based infinite canvas (and its tools, routes and dependency); moved the studio UI into a lazily loaded chunk; replaced the build
+with the dsh-kit template; added the v2 provider layer, job queue, library with lineage, video, inpaint/outpaint, upscaling
+and the HyperFrames hand-off.
+
+UI controls (core/src/kit/) are adapted, via dsh-kit, from
+@deepseek-ai/dsh-client-ui-primitives (https://github.com/deepseek-ai/deepseek-harness, packages/client/ui-primitives),
+MIT License, Copyright (c) 2026 DeepSeek: markup, sizes and behaviour of Button, Switch, SegmentedControl, Input, Modal
+and Tooltip, and the modal-layer and tooltip-placement helpers. The MIT licence text is reproduced in
+THIRD_PARTY_NOTICES.md.
+
+Studio v2 additions to the UI kit (core/src/kit/: Popover, Menu, Combobox, Chip, ChipSelect, AutoTextarea, Slider, Stepper,
+CompareSlider) are adapted in behaviour and markup from the same MIT-licensed DeepSeek Harness packages, Copyright (c) 2026
+DeepSeek: the anchored menu card, Escape/outside-press dismissal, focus return and typeahead walk of
+@deepseek-ai/dsh-client-ui-schedule (TaskMenu, PickerPopover), the searchable model listbox with aria-activedescendant of
+@deepseek-ai/dsh-client-ui-model-selection (ModelSelect), and the modal layer stack of dsh-client-ui-primitives. The
+placement maths extends tooltip-placement.ts. The MIT licence text is reproduced in THIRD_PARTY_NOTICES.md.

@@ -1,0 +1,37 @@
+{
+	"name": "superdao-studio",
+	"version": "0.2.0",
+	"type": "module",
+	"license": "Apache-2.0",
+	"exports": {
+		"./contract": "./contract.ts"
+	},
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"dependencies": {
+		"sharp": "0.35.5",
+		"superdao-secrets": "file:../fnox-secrets"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.10.0"
+	},
+	"peerDependenciesMeta": {
+		"@earendil-works/pi-roam": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"jsdom": "^29.1.1",
+		"vitest": "4.1.8"
+	},
+	"scripts": {
+		"build": "node scripts/build-engine.ts",
+		"secrets": "rm -rf node_modules/superdao-secrets && npm install --ignore-scripts",
+		"format": "biome check --write .",
+		"check": "node scripts/same-secrets.ts && tsc -p . && tsc -p core && biome check --error-on-warnings . && node scripts/build-engine.ts --check && pi-roam plugin check .",
+		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit \"test/*.test.ts\"",
+		"test:page": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/page --test --test-timeout=120000 --test-force-exit \"test/*.test.tsx\"",
+		"test:core": "vitest run --root core"
+	}
+}

@@ -1,0 +1,221 @@
+/* An automation's own page, the make form and the sheets. Elanor's tokens only. The Automations page: `page.module.css`. */
+
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	inline-size: 100%;
+	max-inline-size: 46rem;
+	margin-inline: auto;
+	padding-block: var(--semantic-dimension-space-padding-large) 4rem;
+}
+
+/* The way back to the list, and the automation's name. */
+.crumb {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+}
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.title {
+	font: var(--semantic-typography-heading-app-6);
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.quiet {
+	font: var(--semantic-typography-ui-secondary);
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	overflow-wrap: anywhere;
+}
+
+/* A date, a time and a zone: the browser's own fields, in the look of a row's text field (a dashed line under it). */
+.field {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	box-sizing: border-box;
+	padding: var(--semantic-dimension-space-padding-xx-small) 0;
+	border: 0;
+	border-block-end: var(--semantic-dimension-border-width-small) dashed var(--semantic-color-border-primary);
+	border-radius: 0;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-align: end;
+}
+
+.field:focus {
+	border-block-end-style: solid;
+	border-block-end-color: var(--semantic-color-focus-ring);
+	outline: none;
+}
+
+.field[aria-invalid="true"] {
+	border-block-end-color: var(--semantic-color-text-negative);
+}
+
+.days {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.25rem;
+}
+
+.day {
+	font: var(--semantic-typography-ui-secondary);
+	min-inline-size: 2.5rem;
+	min-block-size: 2rem;
+	padding-inline: 0.5rem;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: transparent;
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+}
+
+.day[aria-pressed="true"] {
+	background: var(--semantic-color-background-fill-secondary);
+	border-color: var(--semantic-color-text-primary);
+	color: var(--semantic-color-text-primary);
+}
+
+.day:disabled {
+	cursor: default;
+}
+
+.prompt {
+	min-block-size: 14rem;
+	inline-size: 100%;
+}
+
+.variables {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.variables summary {
+	cursor: pointer;
+}
+
+.variables dl {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.25rem 0.75rem;
+	margin: 0.5rem 0 0;
+}
+
+.variables dd {
+	margin: 0;
+}
+
+.variables code {
+	font-size: 0.8125rem;
+	overflow-wrap: anywhere;
+}
+
+/* What was changed and isn't saved stays in reach while the form scrolls. */
+.save {
+	position: sticky;
+	inset-block-end: 0;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block: var(--semantic-dimension-space-padding-medium)
+		max(
+			var(--semantic-dimension-space-padding-medium),
+			var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))
+		);
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+	background: var(--semantic-color-background-canvas);
+}
+
+.preview {
+	font: var(--semantic-typography-code-secondary);
+	max-block-size: 60dvh;
+	margin: 0;
+	overflow: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.once {
+	overflow-wrap: anywhere;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.note {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.25rem;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+
+.noteText {
+	font: var(--semantic-typography-ui-secondary);
+	max-block-size: 24rem;
+	max-inline-size: 100%;
+	margin: 0;
+	overflow: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.imported {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.importedName {
+	font-weight: 550;
+}
+
+.noteWhy {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.noteWhy svg {
+	flex: none;
+	inline-size: var(--semantic-dimension-size-icon-small);
+	block-size: var(--semantic-dimension-size-icon-small);
+	fill: currentColor;
+}

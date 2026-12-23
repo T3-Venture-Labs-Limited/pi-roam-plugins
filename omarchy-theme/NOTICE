@@ -1,0 +1,4 @@
+Omarchy theme for Pi Roam
+Copyright (c) Superdao. MIT.
+
+`color.ts`, `omarchy.ts` and `watch.ts` are from ohmydsh's packages/theme (MIT), changed for Pi.

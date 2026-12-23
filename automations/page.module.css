@@ -1,0 +1,890 @@
+/* The Automations page: its head and tabs, the runs, the calendar. Elanor's tokens only. A page as wide as its own area
+ * says, not the window: the sidebar and a pane beside it take their part (`@container`). */
+
+.quiet {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+/* A run's mark: never its colour alone, its name is in it. */
+.mark,
+.by {
+	display: inline-flex;
+	flex: none;
+	inline-size: var(--mark, var(--semantic-dimension-size-icon));
+	block-size: var(--mark, var(--semantic-dimension-size-icon));
+	color: var(--semantic-color-icon-secondary);
+}
+
+.mark svg,
+.by svg {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.mark[data-outcome="done"] {
+	color: var(--semantic-color-text-positive);
+}
+
+.mark[data-outcome="failed"] {
+	color: var(--semantic-color-text-negative);
+}
+
+.mark:is([data-outcome="running"], [data-outcome="starting"]) {
+	color: var(--semantic-color-text-information);
+}
+
+.mark:is([data-outcome="running"], [data-outcome="starting"]) svg {
+	animation: turn 1.4s linear infinite;
+}
+
+@keyframes turn {
+	to {
+		transform: rotate(1turn);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mark:is([data-outcome="running"], [data-outcome="starting"]) svg {
+		animation: none;
+	}
+}
+
+/* The page fills the main area: what is under its head scrolls by itself. */
+.page {
+	container: page / inline-size;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	block-size: 100%;
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+.scroll {
+	flex: 1;
+	min-block-size: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding-block-end: var(--semantic-dimension-space-padding-xxx-large);
+}
+
+.scroll > .rows:first-child {
+	border-block-start: 0;
+}
+
+.scroll:has(> :is(.week, .month)) {
+	padding-block-end: 0;
+}
+
+/* The name, the tabs, how it goes and New on one line, as in the Inboxes. */
+.head {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 var(--semantic-dimension-space-gap-medium);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.title {
+	margin: 0;
+	padding-block: var(--semantic-dimension-space-padding-small);
+	font: var(--semantic-typography-heading-app-6);
+	letter-spacing: var(--semantic-typography-heading-app-6-letter-spacing);
+}
+
+.tabsRoot {
+	align-self: flex-end;
+}
+
+.tabs {
+	gap: var(--semantic-dimension-space-gap-medium);
+	margin-block-end: calc(-1 * var(--semantic-dimension-border-width-default));
+	border: 0;
+}
+
+.tabs [role="tab"] {
+	margin: 0;
+	padding-block: var(--semantic-dimension-space-padding-small);
+	white-space: nowrap;
+}
+
+.count {
+	margin-inline-start: 0.4em;
+	color: var(--semantic-color-text-secondary);
+	font-variant-numeric: tabular-nums;
+}
+
+.health {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 var(--semantic-dimension-space-gap-medium);
+	min-inline-size: 0;
+	margin-inline-start: auto;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.new {
+	margin-block-end: var(--semantic-dimension-space-padding-small);
+}
+
+/* The line over a tab's content. */
+.tools {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small) var(--semantic-dimension-space-gap-small);
+	min-block-size: 3.25rem;
+	padding-block: var(--semantic-dimension-space-padding-small);
+	box-sizing: border-box;
+}
+
+.toolsEnd {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	margin-inline-start: auto;
+}
+
+.steps {
+	display: flex;
+}
+
+.period {
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	font-variant-numeric: tabular-nums;
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.125rem var(--semantic-dimension-space-padding-small);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+	cursor: pointer;
+}
+
+.chip svg {
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+
+.chip[aria-pressed="true"] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+	color: var(--semantic-color-text-primary);
+}
+
+@media (hover: hover) {
+	:is(.chip, .stripDay, .item, .auto):hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+:is(.chip, .card, .item, .boxDay, .stripDay):focus-visible,
+.auto:has(.open:focus-visible) {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-ring));
+}
+
+/* Said, not shown. */
+.hidden {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The week: a list per day. */
+.week {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	min-block-size: 100%;
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.day {
+	--mark: 1rem;
+
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	min-inline-size: 0;
+	padding: 0 0.3125rem var(--semantic-dimension-space-padding-x-large);
+	border-inline-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.day:first-child {
+	padding-inline-start: 0;
+	border-inline-start: 0;
+}
+
+.day:last-child {
+	padding-inline-end: 0;
+}
+
+.dayHead {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+	margin-inline: -0.3125rem;
+	padding: 0.5rem 0.5rem 0.375rem;
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.day:first-child .dayHead {
+	margin-inline-start: 0;
+}
+
+.dayNumber {
+	display: inline-grid;
+	place-items: center;
+	min-inline-size: 1.5rem;
+	block-size: 1.5rem;
+	border-radius: var(--semantic-dimension-radius-small);
+	color: var(--semantic-color-text-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	font-variant-numeric: tabular-nums;
+}
+
+.dayNumber[data-today] {
+	background: var(--semantic-color-background-fill-primary);
+	color: var(--semantic-color-text-on-primary-fill);
+}
+
+.card {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) var(--mark);
+	align-items: center;
+	column-gap: 0.25rem;
+	box-sizing: border-box;
+	inline-size: 100%;
+	padding: 0.3125rem 0.4375rem 0.375rem;
+	border: var(--semantic-dimension-border-width-default) solid transparent;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-secondary);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: start;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.cardTime {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	min-inline-size: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	--mark: 0.875rem;
+}
+
+.often {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.cardName {
+	display: -webkit-box;
+	grid-column: 1 / -1;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.cardCount {
+	grid-column: 1 / -1;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+
+/* To come: an empty, dashed card. */
+.card[data-automation-run="planned"] {
+	border-color: var(--semantic-color-border-secondary);
+	border-style: dashed;
+	background: none;
+}
+
+/* Nothing ran: an empty card. */
+.card:is([data-automation-run="skipped"], [data-automation-run="refused"]) {
+	border-color: var(--semantic-color-border-secondary);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+}
+
+.card[data-automation-run="failed"] {
+	background: var(--semantic-color-background-fill-secondary-negative);
+}
+
+.card[data-automation-run="failed"] .cardTime {
+	color: var(--semantic-color-text-on-secondary-fill-negative);
+}
+
+@media (hover: hover) {
+	.card:hover {
+		background: var(--semantic-color-background-fill-secondary-hover);
+	}
+
+	.card:is([data-automation-run="planned"], [data-automation-run="skipped"], [data-automation-run="refused"]):hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+
+	.card[data-automation-run="failed"]:hover {
+		background: var(--semantic-color-background-fill-secondary-negative-hover);
+	}
+}
+
+/* The time it is now. */
+.now {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+	margin-block: 0.1875rem;
+	color: var(--semantic-color-text-link);
+	font: var(--semantic-typography-ui-tertiary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	font-variant-numeric: tabular-nums;
+}
+
+.now::after {
+	flex: 1;
+	block-size: 2px;
+	background: currentColor;
+	content: "";
+}
+
+/* The month: a box per day. */
+.month {
+	--mark: 0.875rem;
+
+	display: grid;
+	grid-template-rows: auto;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	grid-auto-rows: minmax(7rem, 1fr);
+	min-block-size: 100%;
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.monthHead {
+	padding: 0.375rem 0.5rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.box {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-inline-size: 0;
+	padding: 0.25rem;
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-inline-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.box:nth-child(7n + 1) {
+	border-inline-start: 0;
+}
+
+:is(.box, .stripDay)[data-out] {
+	opacity: 0.5;
+}
+
+.boxDay {
+	display: flex;
+	align-self: flex-start;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+
+.item {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	box-sizing: border-box;
+	inline-size: 100%;
+	min-inline-size: 0;
+	padding: 1px 0.25rem;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-tertiary);
+	text-align: start;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.item > time {
+	color: var(--semantic-color-text-secondary);
+	font-variant-numeric: tabular-nums;
+}
+
+.item > span:last-child {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.item[data-automation-run="failed"] {
+	background: var(--semantic-color-background-fill-secondary-negative);
+}
+
+.item:is([data-automation-run="planned"], [data-automation-run="skipped"], [data-automations-left]) {
+	color: var(--semantic-color-text-secondary);
+}
+
+.dot,
+.dots i {
+	flex: none;
+	inline-size: 0.375rem;
+	block-size: 0.375rem;
+	border-radius: 50%;
+	background: var(--semantic-color-text-positive);
+}
+
+.dot {
+	margin-inline: 0.25rem;
+}
+
+.dots i[data-outcome="failed"] {
+	background: var(--semantic-color-text-negative);
+}
+
+:is(.dot, .dots i)[data-outcome="planned"] {
+	background: none;
+	box-shadow: inset 0 0 0 1px var(--semantic-color-icon-secondary);
+}
+
+/* A narrow page's days. */
+.strip {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 0.125rem;
+	padding-block-end: var(--semantic-dimension-space-padding-small);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.stripName {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	text-align: center;
+}
+
+.stripDay {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	min-block-size: 3rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+
+.stripDay[aria-pressed="true"] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.dots {
+	display: flex;
+	gap: 0.1875rem;
+	block-size: 0.375rem;
+}
+
+/* The list of automations. */
+.auto {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--semantic-dimension-size-icon) minmax(0, 1fr) max-content max-content;
+	align-items: center;
+	column-gap: var(--semantic-dimension-space-gap-medium);
+	min-block-size: 3.5rem;
+	padding: var(--semantic-dimension-space-padding-small);
+	border-radius: var(--semantic-dimension-radius-small);
+	box-sizing: border-box;
+}
+
+.open {
+	min-inline-size: 0;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-decoration: none;
+	outline: none;
+}
+
+/* The whole row opens it, but for its switch. */
+.open::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+
+.switch {
+	position: relative;
+	z-index: 1;
+}
+
+.bars {
+	display: flex;
+	gap: 0.125rem;
+}
+
+.bars i {
+	inline-size: 0.3125rem;
+	block-size: 1.125rem;
+	border-radius: 1px;
+	background: var(--semantic-color-border-primary);
+}
+
+.bars i[data-outcome="done"] {
+	background: var(--semantic-color-text-positive);
+}
+
+/* Failed isn't its colour alone: it stands higher. */
+.bars i[data-outcome="failed"] {
+	block-size: 1.5rem;
+	margin-block: -0.1875rem;
+	background: var(--semantic-color-text-negative);
+}
+
+.bars i:is([data-outcome="running"], [data-outcome="starting"], [data-outcome="waiting"]) {
+	background: var(--semantic-color-text-information);
+}
+
+.bars i[data-outcome="none"] {
+	background: var(--semantic-color-border-secondary);
+	opacity: 0.6;
+}
+
+/* What is over all of them stands apart from the list. */
+.over {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-small);
+	margin-block-start: var(--semantic-dimension-space-padding-xxx-large);
+}
+
+/* Under a line for many. */
+.rows > li[data-inner] {
+	padding-inline-start: var(--semantic-dimension-space-padding-x-large);
+}
+
+/* Rows by day. */
+.own {
+	container: page / inline-size;
+}
+
+.logDay {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 1;
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-large) var(--semantic-dimension-space-padding-small)
+		var(--semantic-dimension-space-padding-small);
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.rows > li {
+	border-block-end: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.run {
+	display: grid;
+	grid-template-columns:
+		2.75rem var(--semantic-dimension-size-icon) minmax(0, 1fr) max-content
+		var(--semantic-dimension-size-icon);
+	align-items: center;
+	column-gap: var(--semantic-dimension-space-gap-medium);
+	box-sizing: border-box;
+	inline-size: 100%;
+	min-block-size: 3.25rem;
+	padding: var(--semantic-dimension-space-padding-small);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+	.run:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.run:active,
+.run[aria-busy="true"] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.run:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-ring));
+}
+
+.run > time {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+}
+
+.text {
+	min-inline-size: 0;
+}
+
+.name,
+.line {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.line {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.word {
+	color: var(--semantic-color-text-primary);
+}
+
+.word[data-outcome="failed"] {
+	color: var(--semantic-color-text-negative);
+}
+
+.word:is([data-outcome="running"], [data-outcome="starting"]) {
+	color: var(--semantic-color-text-information);
+}
+
+.end {
+	--mark: var(--semantic-dimension-size-icon-small);
+
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+}
+
+.go {
+	display: inline-flex;
+	color: var(--semantic-color-icon-secondary);
+}
+
+/* What a run without a session, or a time to come, says. */
+.pop {
+	--mark: var(--semantic-dimension-size-icon);
+
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: min(20rem, 80vw);
+}
+
+.pop p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.pop p:empty {
+	display: none;
+}
+
+.popTitle {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.popPrompt {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 6;
+	white-space: pre-line;
+}
+
+.acts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+@container page (width < 45rem) {
+	.run {
+		grid-template-columns: var(--semantic-dimension-size-icon) minmax(0, 1fr) max-content;
+		min-block-size: 3.5rem;
+	}
+
+	.run > time {
+		grid-column: 3;
+		grid-row: 1;
+	}
+
+	.run > .mark {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.run > .text {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	.run > :is(.end, .go) {
+		display: none;
+	}
+
+	.health {
+		flex-basis: 100%;
+		order: 3;
+		margin-inline-start: 0;
+		padding-block-end: var(--semantic-dimension-space-padding-small);
+	}
+
+	.new {
+		order: 2;
+		margin-inline-start: auto;
+	}
+
+	.tabsRoot {
+		order: 1;
+	}
+
+	.auto {
+		grid-template-columns: var(--semantic-dimension-size-icon) minmax(0, 1fr) max-content;
+	}
+
+	.bars {
+		grid-row: 2;
+		grid-column: 2;
+		padding-block: 0.25rem;
+	}
+
+	.bars i {
+		block-size: 0.625rem;
+	}
+
+	.bars i[data-outcome="failed"] {
+		block-size: 0.875rem;
+		margin-block: -0.125rem;
+	}
+
+	.switch {
+		grid-row: 1;
+		grid-column: 3;
+	}
+}
+
+@container page (width < 30rem) {
+	.tabsRoot {
+		flex-basis: 100%;
+		order: 2;
+	}
+
+	.new {
+		order: 1;
+	}
+
+	/* What a finger presses is at least 44 px. */
+	:is(.tools, .health) button,
+	.scroll > button,
+	.over button,
+	.new {
+		min-block-size: 2.75rem;
+	}
+
+	:is(.steps button, .chip),
+	.tabs [role="tab"] {
+		justify-content: center;
+		min-inline-size: 2.75rem;
+		min-block-size: 2.75rem;
+	}
+
+	.health button {
+		margin-inline-start: -0.25rem;
+	}
+
+	/* A switch is drawn small: what is pressed reaches past it. */
+	.switch::after {
+		position: absolute;
+		inset: -0.875rem -0.375rem;
+		content: "";
+	}
+
+	.period {
+		font: var(--semantic-typography-ui-secondary);
+		font-weight: var(--semantic-font-weight-ui-selected);
+	}
+
+	.rows > li[data-inner] {
+		padding-inline-start: var(--semantic-dimension-space-padding-medium);
+	}
+}

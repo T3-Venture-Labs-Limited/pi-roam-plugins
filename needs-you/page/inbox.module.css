@@ -1,0 +1,488 @@
+/* An Inbox. Elanor's tokens only: every colour, size and font is the theme's. */
+
+/* Fills the main area: the list and the conversation scroll by themselves. */
+.page {
+	display: flex;
+	flex-direction: column;
+	block-size: 100%;
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+.head {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-medium);
+	padding-block-end: var(--semantic-dimension-space-padding-small);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.title {
+	margin: 0;
+	font: var(--semantic-typography-heading-app-6);
+	letter-spacing: var(--semantic-typography-heading-app-6-letter-spacing);
+}
+
+.end {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	margin-inline-start: auto;
+}
+
+.quiet {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+.bad {
+	color: var(--semantic-color-text-negative);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.trouble {
+	flex: none;
+	max-block-size: 25%;
+	overflow: auto;
+	padding-block: var(--semantic-dimension-space-padding-small);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.again {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.two {
+	display: grid;
+	flex: 1;
+	grid-template-rows: minmax(0, 1fr);
+	grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
+	min-block-size: 0;
+}
+
+/* The list. */
+.side {
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
+	border-inline-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.filters {
+	margin: 0;
+	border: 0;
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-small) 0 0;
+}
+
+.chip {
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+	color: var(--semantic-color-text-primary);
+}
+
+.lines {
+	flex: 1;
+	min-block-size: 0;
+	overflow: auto;
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-small)
+		var(--semantic-dimension-space-padding-small) 0;
+}
+
+.list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.list li {
+	contain-intrinsic-size: auto 3.75rem;
+	content-visibility: auto;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) max-content;
+	column-gap: var(--semantic-dimension-space-gap-small);
+	inline-size: 100%;
+	min-block-size: var(--semantic-dimension-size-large);
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-medium);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.row:hover,
+.fold:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.row[aria-current] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.row:focus-visible,
+.fold:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-ring));
+}
+
+.who,
+.line {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.who {
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.line {
+	grid-column: 1 / -1;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.first[data-tone="important"] {
+	color: var(--semantic-color-text-on-secondary-fill-warning);
+}
+
+.first[data-tone="wrong"] {
+	color: var(--semantic-color-text-negative);
+}
+
+.fold {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: 100%;
+	min-block-size: var(--semantic-dimension-size-large);
+	margin-block-start: var(--semantic-dimension-space-gap-small);
+	padding-inline: var(--semantic-dimension-space-padding-medium);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: start;
+	cursor: pointer;
+}
+
+.fold[data-panel-open] svg {
+	rotate: 180deg;
+}
+
+.empty {
+	padding: var(--semantic-dimension-space-padding-large) var(--semantic-dimension-space-padding-medium);
+}
+
+/* The conversation. */
+.main {
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+.said {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	margin: var(--semantic-dimension-space-padding-small) 0 0 var(--semantic-dimension-space-padding-large);
+	padding: var(--semantic-dimension-space-padding-x-small) var(--semantic-dimension-space-padding-medium);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.side .said {
+	margin-inline-start: 0;
+}
+
+.gone {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-medium);
+	padding: var(--semantic-dimension-space-padding-large);
+}
+
+.read {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+.top {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-padding-small) 0 var(--semantic-dimension-space-padding-small)
+		var(--semantic-dimension-space-padding-large);
+}
+
+.names {
+	flex: 1 1 12rem;
+	min-inline-size: 0;
+}
+
+.subject {
+	overflow: hidden;
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.scroll {
+	flex: 1;
+	min-block-size: 0;
+	overflow: auto;
+	padding-inline: var(--semantic-dimension-space-padding-large);
+}
+
+.column,
+.box {
+	max-inline-size: 46rem;
+	margin-inline: auto;
+}
+
+.column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	padding-block: var(--semantic-dimension-space-padding-medium);
+}
+
+.reason {
+	block-size: auto;
+	max-inline-size: 100%;
+	white-space: normal;
+}
+
+.words {
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+	user-select: text;
+	-webkit-user-select: text;
+}
+
+.foot {
+	flex: none;
+	max-block-size: 65%;
+	overflow: auto;
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-large)
+		var(--semantic-dimension-space-padding-small);
+}
+
+.newer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.controls {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.grow {
+	margin-inline-start: auto;
+}
+
+.to {
+	padding-inline-start: var(--semantic-dimension-space-padding-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+	white-space: pre-line;
+}
+
+.different,
+.decide {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+	margin: 0 0 var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-padding-medium);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.different {
+	flex-direction: column;
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.decide {
+	flex-direction: column;
+	align-items: flex-start;
+	margin-block-end: 0;
+}
+
+/* A lesson being changed, in its row's place. */
+.editor {
+	padding-block: var(--semantic-dimension-space-padding-medium);
+}
+
+/* An idea. */
+.headline {
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	overflow-wrap: anywhere;
+}
+
+.topic {
+	display: -webkit-box;
+	overflow: hidden;
+	grid-column: 1 / -1;
+	font-weight: var(--semantic-font-weight-ui-selected);
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.stage {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	max-inline-size: 64rem;
+	padding-block: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-large);
+}
+
+.posts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+	gap: var(--semantic-dimension-space-gap-large);
+	align-items: start;
+}
+
+.fields {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.sources {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	overflow-wrap: anywhere;
+}
+
+.sources a {
+	color: var(--semantic-color-text-information);
+}
+
+.bar {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	max-block-size: 60%;
+	overflow: auto;
+	padding: var(--semantic-dimension-space-padding-medium) 0 var(--semantic-dimension-space-padding-small)
+		var(--semantic-dimension-space-padding-large);
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.ask {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	max-inline-size: 46rem;
+}
+
+/* In the sidebar. */
+.rail {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.count {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+@media (width < 48rem) {
+	.two {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.page[data-open] .side,
+	.page[data-open] .head,
+	.page[data-open] .trouble,
+	.page:not([data-open]) .main {
+		display: none;
+	}
+
+	/* Four tabs fill a phone: they have a row of their own, below the buttons. */
+	.many {
+		flex-wrap: wrap;
+		row-gap: 0;
+		white-space: nowrap;
+	}
+
+	.many .end {
+		order: -1;
+		inline-size: 100%;
+	}
+
+	.many .end > :first-child {
+		margin-inline-end: auto;
+	}
+
+	.side {
+		border: 0;
+	}
+
+	.lines,
+	.filters {
+		padding-inline-end: 0;
+	}
+
+	.top,
+	.scroll,
+	.bar {
+		padding-inline: 0;
+	}
+
+	.foot {
+		padding-inline: var(--semantic-dimension-space-padding-x-small);
+	}
+
+	.main .said {
+		margin-inline-start: 0;
+	}
+}

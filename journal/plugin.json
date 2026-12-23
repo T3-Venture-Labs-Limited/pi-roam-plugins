@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "superdao.journal",
+	"version": "0.1.0",
+	"title": "Journal",
+	"description": "A guided morning and evening journal that keeps your notes in your Obsidian vault, and a board with your habits and promises."
+}

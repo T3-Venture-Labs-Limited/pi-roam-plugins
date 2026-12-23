@@ -1,0 +1,45 @@
+{
+	"name": "superdao-genui",
+	"version": "0.1.0",
+	"type": "module",
+	"license": "MIT",
+	"exports": {
+		"./contract": "./contract.ts"
+	},
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.10.0"
+	},
+	"peerDependenciesMeta": {
+		"@earendil-works/pi-roam": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@floating-ui/react": "0.27.20",
+		"@testing-library/react": "16.3.0",
+		"@types/katex": "0.16.8",
+		"@types/three": "0.185.4",
+		"@types/twitter-text": "3.1.10",
+		"echarts": "5.6.0",
+		"echarts-wordcloud": "2.1.0",
+		"esbuild": "0.25.12",
+		"jsdom": "^25.0.1",
+		"katex": "0.19.1",
+		"maplibre-gl": "6.16.0",
+		"mdast-util-from-markdown": "^2.0.3",
+		"three": "0.180.0",
+		"twitter-text": "3.1.0",
+		"vitest": "3.2.4"
+	},
+	"scripts": {
+		"build": "node scripts/build.mjs",
+		"format": "biome check --write .",
+		"check": "tsc -p . && biome check --error-on-warnings . && node scripts/build.mjs --check && pi-roam plugin check .",
+		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 \"test/*.test.ts\"",
+		"test:page": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/page --test --test-timeout=120000 --test-force-exit \"test/*.test.tsx\"",
+		"test:original": "cd original && vitest run"
+	}
+}

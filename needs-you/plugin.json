@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "superdao.needs-you",
+	"version": "0.4.1",
+	"title": "Inbox and Content",
+	"description": "An Inbox and a Content page for you and your company: people who wait in Gmail and Beeper with a suggested reply, and post ideas that become Typefully drafts. Nothing is ever sent or published."
+}

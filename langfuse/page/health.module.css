@@ -1,0 +1,101 @@
+/* The row under an answer and the thumbs. Elanor's tokens only: every colour, size and font is the theme's. */
+
+.foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.figures {
+	padding: var(--semantic-dimension-space-padding-x-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+	background: none;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	cursor: pointer;
+}
+
+.figures:hover,
+.openRun:hover {
+	color: var(--semantic-color-text-primary);
+}
+
+.openRun {
+	padding-inline: var(--semantic-dimension-space-padding-x-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.parts {
+	max-inline-size: 42rem;
+	padding-block: var(--semantic-dimension-space-padding-x-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.thumbs {
+	display: inline-flex;
+	flex: none;
+}
+
+.thumb {
+	color: var(--semantic-color-text-secondary);
+}
+
+.thumb[aria-pressed="true"] {
+	color: var(--semantic-color-text-primary);
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.thumbIcon {
+	inline-size: 1.05em;
+	block-size: 1.05em;
+}
+
+.thumbIcon[data-down] {
+	transform: rotate(180deg);
+}
+
+.why {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-small);
+	max-inline-size: 40rem;
+	margin: var(--semantic-dimension-space-gap-x-small) 0 0;
+	padding: var(--semantic-dimension-space-padding-medium);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.whyTitle {
+	float: inline-start;
+	padding: 0;
+}
+
+.whyTitle + * {
+	clear: both;
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.chip {
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+	color: var(--semantic-color-text-primary);
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.quiet {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}

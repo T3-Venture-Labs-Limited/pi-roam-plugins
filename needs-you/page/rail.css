@@ -1,0 +1,5 @@
+/* The page before the Inboxes left a thing at the top that can't be removed: its row is hidden. */
+/* A thing's own item only: a project's, a session's or a fold's item around it must stay. */
+li[data-coding-item]:not([data-coding-item-of]):has([data-inbox-old-row]) {
+	display: none;
+}

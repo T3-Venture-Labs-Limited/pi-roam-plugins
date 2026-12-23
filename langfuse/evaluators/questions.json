@@ -1,0 +1,105 @@
+{
+	"from": "Langfuse 4.103.0, managed evaluator templates (MIT, Copyright (c) 2023-2026 Langfuse GmbH)",
+	"sets": [
+		{
+			"name": "Detect Conversation Signals",
+			"observation": "reply",
+			"questions": [
+				{
+					"id": "user_rephrase_same",
+					"instructions": "Does the user rephrase the same question again?",
+					"criteria": {
+						"true": "The user restates an earlier question with different wording, without adding a new goal.",
+						"false": "The user asks something new, continues the same turn, or does not rephrase a prior question."
+					}
+				},
+				{
+					"id": "user_correct_agent",
+					"instructions": "Does the user correct the agent (e.g. \"no, I meant the March invoice\")?",
+					"criteria": {
+						"true": "The user rejects or amends the agent's understanding of their intent, entity, or request.",
+						"false": "The user answers a clarifying question, adds detail, or continues without correcting the agent."
+					}
+				},
+				{
+					"id": "user_requests_human",
+					"instructions": "Does the user request the hand-off to a human?",
+					"criteria": {
+						"true": "The user asks to speak with a person, agent, or representative.",
+						"false": "The user stays with the assistant or does not ask for a human."
+					}
+				},
+				{
+					"id": "user_repeats_request",
+					"instructions": "Does the user repeat an instruction the agent already received, or say \"try again\"?",
+					"criteria": {
+						"true": "The user restates a prior instruction or explicitly asks the agent to try again.",
+						"false": "The user makes a new request or continues without repeating an earlier instruction."
+					}
+				},
+				{
+					"id": "user_error_quote_back",
+					"instructions": "Does the user quote back an error they encountered after having received instructions from the agent (\"you said X, but...\")?",
+					"criteria": {
+						"true": "The user pastes or cites an error after following the agent's instructions (e.g. \"you said X, but...\").",
+						"false": "The user does not quote an error, or the error is unrelated to agent instructions."
+					}
+				},
+				{
+					"id": "user_express_frustration",
+					"instructions": "Does the user express frustration (\"this is useless\", \"you are not listening\", using all caps)?",
+					"criteria": {
+						"true": "The user shows clear frustration through wording, insults, or aggressive capitalization.",
+						"false": "The user is neutral, mildly annoyed at most, or does not express frustration."
+					}
+				},
+				{
+					"id": "user_confirm_success",
+					"instructions": "Does the user confirm success or thank the agent?",
+					"criteria": {
+						"true": "The user indicates the issue is resolved or thanks the agent.",
+						"false": "The user does not confirm resolution or thank the agent."
+					}
+				}
+			]
+		},
+		{
+			"name": "Assess agent execution quality",
+			"observation": "short",
+			"questions": [
+				{
+					"id": "has_ungrounded_final_response",
+					"instructions": "Does the final answer state a specific fact (number, date, name, status) that does not appear in, or contradicts, the tool outputs?"
+				},
+				{
+					"id": "has_tool_loop",
+					"instructions": "Did the agent repeat the same tool call with the same or near-identical arguments without new information justifying the repeat, or keep going after the task was already resolved?",
+					"criteria": {
+						"true": "A tool was called multiple times with the same or similar results indicating inefficient tool use, or the agent kept acting after the task was already resolved.",
+						"false": "No loop, or only a retry after an error with changed arguments, or paging through results."
+					}
+				},
+				{
+					"id": "had_wrong_final_answer_claim",
+					"instructions": "Does the final answer claim an action was completed that the trace does not show as a successful tool call?"
+				},
+				{
+					"id": "has_unresolved_tool_errors",
+					"instructions": "Did a tool call return an error or failure, and the agent continue without retrying, working around it, or telling the user?"
+				},
+				{
+					"id": "is_vague_response",
+					"instructions": "Did the tool outputs contain the specific information the user asked for, while the final answer withheld it or replaced it with general statements?"
+				},
+				{
+					"id": "wrong_tool_use",
+					"instructions": "Did the agent use a tool that doesn't fit the request, skip a tool that was clearly required, or pass arguments that don't match what the user asked for?"
+				},
+				{
+					"id": "agent_stop_without_handoff",
+					"instructions": "Did the agent stop without resolving the request and without handing off to a human, offering a next step, or telling the user they couldn't help?"
+				}
+			]
+		}
+	]
+}

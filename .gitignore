@@ -1,0 +1,5 @@
+node_modules/
+engine-dist/
+*.log
+# Pictures a chat at the repo root saves into Studio's default folder
+studio/image-*

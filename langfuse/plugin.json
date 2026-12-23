@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "superdao.langfuse",
+	"version": "0.1.0",
+	"title": "Langfuse",
+	"description": "Sends every run of your agents to your own Langfuse, shows what each answer took and cost, lets you rate it, and says how well your agents work."
+}

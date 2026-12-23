@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "superdao.omarchy-theme",
+	"version": "0.1.0",
+	"title": "Omarchy theme",
+	"description": "Pi takes its colours from your Omarchy theme and follows when you switch it."
+}

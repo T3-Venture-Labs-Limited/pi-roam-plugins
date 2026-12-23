@@ -1,0 +1,66 @@
+// The plugin's texts people read. A text about a secret names it, never its value.
+
+import { secretsPlugin } from "./plugin.ts";
+
+/** The texts, by key. */
+export const messages = secretsPlugin.messages({
+	en: {
+		secrets: "Secrets",
+		about: "Keys for your agents. They see the names, never the values. Kept encrypted by fnox, in the profile pi-roam.",
+		none: "No secrets yet.",
+		loading: "Loading…",
+		add: "Add secret",
+		show: (name: string) => `Show ${name}`,
+		hide: (name: string) => `Hide ${name}`,
+		copy: (name: string) => `Copy ${name}`,
+		copied: (name: string) => `Copied ${name}`,
+		notCopied: "Not copied: the browser doesn't allow it at this address. Use Show, then copy it by hand.",
+		edit: (name: string) => `Change ${name}`,
+		remove: (name: string) => `Delete ${name}`,
+		removeTitle: (name: string) => `Delete ${name}?`,
+		removeText: "Agents can no longer use it. This can't be undone here.",
+		removeAct: "Delete",
+		again: "Try again",
+		name: "Name",
+		nameHint: "Letters, digits and underscores, such as REPLICATE_API_TOKEN",
+		nameWrong: "Use only letters, digits and underscores, and don't start with a digit.",
+		value: "Value",
+		valueKeep: "Leave empty to keep the current value",
+		valueShow: "Show what I type",
+		description: "What it is for",
+		save: "Save",
+		cancel: "Cancel",
+		exists: (name: string) => `${name} already has a value. Replace it?`,
+		replace: "Replace",
+		keepAndTell: "Keep it and tell the agent",
+		// The card an agent's request shows.
+		request: "Secret",
+		requestAdd: (name: string) => `Save ${name}`,
+		requestReplace: (name: string) => `Save a new ${name}. It replaces the current value.`,
+		requestGet: (host: string) => `Get it at ${host}`,
+		requestDecline: "Decline",
+		requestSaved: (name: string) => `${name} is saved, but the agent wasn't told yet.`,
+		requestDone: (name: string) => `${name} is saved.`,
+		requestTell: "Tell the agent",
+		requestOwner: "Only the owner of this Pi can save it.",
+		// Why fnox couldn't do its work.
+		noFnox: "The program fnox wasn't found on this machine.",
+		noConfig: "fnox has no config file yet. Run “fnox init --global” in a terminal first.",
+		unreadable: "fnox's config file can't be read right now. Try again in a moment.",
+		locked: "fnox can't open its key. Unlock your keyring by signing in on the laptop, then try again.",
+		slow: "fnox didn't answer within 20 seconds. Your keyring may be locked: sign in on the laptop, then try again.",
+		undecryptable: "fnox has the secret but not the key that opens it.",
+		busy: "fnox's config kept changing while this was being saved. Nothing was saved. Try again.",
+		notSaved: "Nothing was saved: fnox didn't store it as expected. Your other secrets are untouched.",
+		notEncrypted:
+			"Nothing was saved: fnox would have stored it unencrypted. Set an encrypting default provider first.",
+		gone: (name: string) => `${name} isn't there any more.`,
+		failed: "fnox couldn't do this.",
+		// The agents' tools in Settings.
+		toolsTitle: "Secrets for agents",
+		toolsNote: "Agents can use the secrets you keep in Pi, without seeing their values.",
+		toolsHidden: "Disabled here: agents here and below can't use your secrets.",
+		toolList: "See the names of your secrets",
+		toolRequest: "Ask you for a secret",
+	},
+});

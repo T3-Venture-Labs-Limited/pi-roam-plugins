@@ -1,0 +1,5 @@
+/* The sidebar has a button for the Automations page: the row of the thing behind it would be a second one. */
+/* A thing's own item only: a project's, a session's or a fold's item around it must stay. */
+li[data-coding-item]:not([data-coding-item-of]):has([data-automations-own-row]) {
+	display: none;
+}

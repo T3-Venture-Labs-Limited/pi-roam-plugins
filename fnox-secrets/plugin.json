@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "superdao.secrets",
+	"version": "0.2.0",
+	"title": "Secrets",
+	"description": "The keys you give Pi, kept encrypted by fnox in the profile pi-roam: add and see them here, and let agents ask for one and use it without seeing it."
+}

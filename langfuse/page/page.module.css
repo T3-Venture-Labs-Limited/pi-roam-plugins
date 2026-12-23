@@ -1,0 +1,689 @@
+/* The page Langfuse: its head and tabs as Automations and the Inboxes have them, and each tab's content. Elanor's tokens
+ * only. As wide as its own area says, not the window (`@container`). */
+
+.page {
+	--fine: var(--semantic-color-text-link);
+	--bad: var(--semantic-color-border-warning);
+	--line: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+
+	container: page / inline-size;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	block-size: 100%;
+	min-block-size: 0;
+	min-inline-size: 0;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-variant-numeric: tabular-nums;
+}
+
+/* An answer in it is drawn as in a chat. */
+:where(.page :is(p, h2, h3, ol, ul, dl, dd):not(.answer > :not(h3), .answer > :not(h3) *)) {
+	margin: 0;
+	padding: 0;
+}
+
+:where(.page :is(ol, ul):not(.answer *)) {
+	list-style: none;
+}
+
+.quiet {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.scroll {
+	flex: 1;
+	min-block-size: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	border-block-start: var(--line);
+	padding-block-end: var(--semantic-dimension-space-padding-xxx-large);
+}
+
+.head {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 var(--semantic-dimension-space-gap-medium);
+	border-block-end: var(--line);
+}
+
+.title {
+	margin: 0;
+	padding-block: var(--semantic-dimension-space-padding-small);
+	font: var(--semantic-typography-heading-app-6);
+	letter-spacing: var(--semantic-typography-heading-app-6-letter-spacing);
+}
+
+.tabsRoot {
+	align-self: flex-end;
+}
+
+.tabs {
+	gap: var(--semantic-dimension-space-gap-medium);
+	margin-block-end: calc(-1 * var(--semantic-dimension-border-width-default));
+	border: 0;
+}
+
+.tabs [role="tab"] {
+	margin: 0;
+	padding-block: var(--semantic-dimension-space-padding-small);
+	white-space: nowrap;
+}
+
+.count {
+	margin-inline-start: 0.4em;
+	color: var(--semantic-color-text-secondary);
+	font-weight: 400;
+}
+
+.headEnd {
+	margin-inline-start: auto;
+}
+
+.tools {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small) var(--semantic-dimension-space-gap-small);
+	min-block-size: 3.25rem;
+	padding-block: var(--semantic-dimension-space-padding-small);
+	box-sizing: border-box;
+}
+
+.steps {
+	display: flex;
+}
+
+.period {
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.notices {
+	flex: none;
+	padding-block: var(--semantic-dimension-space-padding-small);
+	border-block-end: var(--line);
+	color: var(--semantic-color-text-on-secondary-fill-warning);
+}
+
+.nothing {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding-block: var(--semantic-dimension-space-padding-xx-large);
+}
+
+/* The week: two panels, the figures, two panels, with a line between, as the days of a calendar. */
+.board {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	border-block-end: var(--line);
+}
+
+.panel {
+	display: flex;
+	flex-direction: column;
+	align-items: start;
+	gap: var(--semantic-dimension-space-gap-medium);
+	min-inline-size: 0;
+	padding: var(--semantic-dimension-space-padding-large) var(--semantic-dimension-space-padding-x-large)
+		var(--semantic-dimension-space-padding-x-large) 0;
+}
+
+.panel + .panel {
+	padding-inline: var(--semantic-dimension-space-padding-x-large) 0;
+	border-inline-start: var(--line);
+}
+
+.name {
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.lead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small) var(--semantic-dimension-space-gap-large);
+}
+
+.number {
+	font: var(--semantic-typography-heading-app-1);
+	letter-spacing: var(--semantic-typography-heading-app-1-letter-spacing);
+	font-size: 3.5rem;
+	line-height: 1;
+}
+
+.noNumber {
+	font: var(--semantic-typography-heading-app-3);
+	letter-spacing: var(--semantic-typography-heading-app-3-letter-spacing);
+}
+
+.line {
+	inline-size: 100%;
+	max-block-size: 14rem;
+	margin-block-start: auto;
+}
+
+.rule {
+	stroke: var(--semantic-color-border-secondary);
+}
+
+.scale {
+	font-size: 12px;
+	fill: var(--semantic-color-text-secondary);
+}
+
+.under {
+	fill: color-mix(in srgb, var(--fine) 14%, transparent);
+}
+
+.trend {
+	fill: none;
+	stroke: var(--fine);
+	stroke-width: 2.5;
+	stroke-linejoin: round;
+}
+
+.dot {
+	fill: var(--fine);
+}
+
+.fine {
+	background: var(--fine);
+}
+
+.bad {
+	background: var(--bad);
+}
+
+.days {
+	display: grid;
+	flex: 1;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: 100%;
+}
+
+.days li {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.25rem;
+	min-inline-size: 0;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.bar {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 2px;
+	inline-size: min(100%, 3rem);
+	min-block-size: 8rem;
+	border-block-end: var(--line);
+}
+
+.bar span {
+	border-radius: 2px;
+}
+
+.dayRuns {
+	min-block-size: 1.5em;
+}
+
+.dayName,
+.dayCost {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.dayName b {
+	color: var(--semantic-color-text-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.dayName[data-today] b {
+	padding: 0.125rem 0.3rem;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-primary);
+	color: var(--semantic-color-text-on-primary-fill);
+}
+
+.dayCost {
+	min-block-size: 1.5em;
+}
+
+.key {
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-medium);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.key span {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.key i {
+	inline-size: 0.625rem;
+	block-size: 0.625rem;
+	border-radius: 2px;
+}
+
+.figures {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	border-block-end: var(--line);
+}
+
+.figures > div {
+	display: flex;
+	flex-direction: column;
+	padding: var(--semantic-dimension-space-padding-large) var(--semantic-dimension-space-padding-medium);
+	border-inline-start: var(--line);
+}
+
+.figures > div:first-child {
+	padding-inline-start: 0;
+	border-inline-start: 0;
+}
+
+.value {
+	order: -1;
+	font: var(--semantic-typography-heading-app-4);
+	letter-spacing: var(--semantic-typography-heading-app-4-letter-spacing);
+}
+
+.figures dt {
+	margin-block-end: var(--semantic-dimension-space-gap-x-small);
+}
+
+.kinds {
+	inline-size: 100%;
+}
+
+.kinds button {
+	display: grid;
+	grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 2.5rem;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-medium);
+	inline-size: 100%;
+	padding: var(--semantic-dimension-space-padding-small) 0;
+	border: 0;
+	border-block-end: var(--line);
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.track {
+	display: block;
+	block-size: 0.375rem;
+	overflow: hidden;
+	border-radius: 2px;
+}
+
+.track span {
+	display: block;
+	block-size: 100%;
+	border-radius: 2px;
+}
+
+.amount {
+	text-align: end;
+}
+
+.table {
+	inline-size: 100%;
+	border-collapse: collapse;
+}
+
+.table th,
+.table td {
+	padding: var(--semantic-dimension-space-padding-small) 0 var(--semantic-dimension-space-padding-small)
+		var(--semantic-dimension-space-padding-medium);
+	border-block-end: var(--line);
+	font-weight: 400;
+	text-align: end;
+	vertical-align: top;
+}
+
+.table td {
+	white-space: nowrap;
+}
+
+.table thead th {
+	padding-block-start: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.table th:first-child {
+	inline-size: 45%;
+	padding-inline-start: 0;
+	text-align: start;
+	overflow-wrap: anywhere;
+}
+
+.table .track {
+	margin-block-start: 0.25rem;
+}
+
+.notes {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	max-inline-size: 60rem;
+	padding-block: var(--semantic-dimension-space-padding-large);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* What went wrong. */
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-inline-size: 0;
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-medium) 0;
+	border: 0;
+}
+
+.chip {
+	padding: 0.125rem var(--semantic-dimension-space-padding-small);
+	border: var(--line);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+	color: var(--semantic-color-text-primary);
+}
+
+.runHead,
+.runLine {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) 9rem 4.5rem 5rem;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.runHead {
+	padding-block-end: var(--semantic-dimension-space-padding-x-small);
+	border-block-end: var(--line);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.runHead span:nth-child(4) {
+	text-align: end;
+}
+
+.run {
+	border-block-end: var(--line);
+}
+
+.runLine {
+	padding-block: var(--semantic-dimension-space-padding-small);
+}
+
+.runLink {
+	display: grid;
+	min-inline-size: 0;
+	color: inherit;
+	text-decoration: none;
+}
+
+.chat {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.when {
+	color: var(--semantic-color-text-secondary);
+}
+
+@media (hover: hover) {
+	:is(.chip, .kinds button, .runLine):hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+
+	.runLink:hover .chat {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+}
+
+:is(.chip, .kinds button, .runLink):focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-ring));
+}
+
+/* Marking: the talk as it was, and the question under it, always in reach. */
+.marking {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-block-size: 0;
+}
+
+.talk {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-large);
+	min-block-size: 0;
+	overflow: auto;
+	outline: none;
+	padding-block: var(--semantic-dimension-space-padding-x-large);
+}
+
+.talk > * {
+	inline-size: 100%;
+}
+
+.said,
+.answer {
+	box-sizing: border-box;
+	max-inline-size: 46rem;
+	margin-inline: auto;
+	overflow-wrap: anywhere;
+}
+
+.said {
+	display: flex;
+	flex-direction: column;
+	align-items: end;
+	gap: 0.25rem;
+}
+
+.said p {
+	max-inline-size: 85%;
+	max-block-size: 14rem;
+	overflow: auto;
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-medium);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-fill-secondary);
+	white-space: pre-wrap;
+}
+
+.said[data-next] p {
+	box-shadow: inset 3px 0 0 var(--bad);
+}
+
+.answer {
+	--semantic-typography-prose-primary-font-family: var(--semantic-typography-ui-primary-font-family);
+	--semantic-typography-prose-secondary-font-family: var(--semantic-typography-ui-secondary-font-family);
+}
+
+.answer h3:first-child {
+	margin-block-end: 0.25rem;
+}
+
+.verdict {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-medium);
+	box-sizing: border-box;
+	inline-size: 100%;
+	max-inline-size: 46rem;
+	margin-inline: auto;
+	padding-block: var(--semantic-dimension-space-padding-large);
+	border-block-start: var(--line);
+}
+
+.ask {
+	font: var(--semantic-typography-heading-app-6);
+}
+
+.verdict > :first-child {
+	flex: 1 1 18rem;
+	inline-size: auto;
+}
+
+.verdictButtons {
+	inline-size: auto;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.verdictButtons kbd {
+	margin-inline-start: 0.35em;
+	font: var(--semantic-typography-code-secondary);
+	opacity: 0.7;
+}
+
+@container page (max-width: 60rem) {
+	.figures {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.figures > div:nth-child(4) {
+		padding-inline-start: 0;
+		border-inline-start: 0;
+	}
+
+	.figures > div:nth-child(n + 4) {
+		padding-block-start: 0;
+	}
+}
+
+@container page (max-width: 45rem) {
+	.board {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.panel,
+	.panel + .panel {
+		padding-inline: 0;
+		border-inline-start: 0;
+	}
+
+	.panel + .panel {
+		border-block-start: var(--line);
+	}
+
+	.figures {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.figures > div:nth-child(n) {
+		padding-block: var(--semantic-dimension-space-padding-medium);
+	}
+
+	.figures > div:nth-child(even) {
+		padding-inline-start: var(--semantic-dimension-space-padding-medium);
+		border-inline-start: var(--line);
+	}
+
+	.figures > div:nth-child(odd) {
+		padding-inline-start: 0;
+		border-inline-start: 0;
+	}
+
+	/* The link beside the name, the tabs under both. */
+	.headEnd {
+		order: 1;
+	}
+
+	.tabsRoot {
+		flex-basis: 100%;
+		order: 2;
+	}
+
+	.days {
+		gap: 0.25rem;
+	}
+
+	.dayName {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.kinds button {
+		grid-template-columns: minmax(0, 1fr) 5rem 2rem;
+	}
+
+	.table th:first-child {
+		inline-size: auto;
+	}
+
+	.table th,
+	.table td {
+		padding-inline-start: var(--semantic-dimension-space-padding-small);
+	}
+
+	.runHead {
+		display: none;
+	}
+
+	.runs {
+		border-block-start: var(--line);
+	}
+
+	.runLine {
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0.25rem var(--semantic-dimension-space-gap-medium);
+	}
+
+	.troubles {
+		grid-row: 2;
+		grid-column: 1;
+	}
+
+	.when {
+		grid-row: 3;
+		grid-column: 1;
+		font: var(--semantic-typography-ui-secondary);
+	}
+
+	.runLine > :last-child {
+		grid-row: 2 / span 2;
+		grid-column: 2;
+	}
+
+	.verdictButtons kbd {
+		display: none;
+	}
+}

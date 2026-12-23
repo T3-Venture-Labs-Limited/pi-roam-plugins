@@ -1,0 +1,7 @@
+Langfuse, a plugin for Pi Roam.
+
+page/rating.tsx draws the thumb of Google's Material Symbols, Apache License 2.0
+(https://github.com/google/material-design-icons).
+
+run.ts and masking.ts come from this repository's needs-you and vault-memory. The idea of the catch-up over closed
+chats is that of Pi Roam's own backup plugin.

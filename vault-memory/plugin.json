@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "superdao.vault-memory",
+	"version": "0.3.0",
+	"title": "Memory in your vault",
+	"description": "What agents should know about you and your projects, as Markdown notes in your Obsidian vault: in every chat, with the lines that fit your message, a page to see and change them, and a way to look up your documents."
+}

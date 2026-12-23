@@ -1,0 +1,11 @@
+// Edit, Enhance and Restyle mode views (owner: modes). Registered in page/mode-registry.ts.
+export { EditView, originOf, setEditMode, setBrushSize, forgetExpansions } from './EditView.tsx'
+export { EnhanceView, RestyleView, enhanceLabels, restyleLabels } from './CompareViews.tsx'
+export { CompareStage } from './CompareStage.tsx'
+export { DropZone } from './DropZone.tsx'
+export { VersionsRail } from './VersionsRail.tsx'
+export { MaskPainter, paletteKey, steppedBrush, workSize } from './mask-painter.ts'
+export { SyncGroup } from './sync.ts'
+export * as zoomMath from './zoom.ts'
+export { computeVersions, scaleLabel } from './versions.ts'
+export { setSourceInput, useModeSource, importSource } from './data.ts'

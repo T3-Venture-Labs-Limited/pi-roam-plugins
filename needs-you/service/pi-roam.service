@@ -1,0 +1,20 @@
+# Starts Pi Roam with the desktop session, at the address it had. See ../README.md, "Pi Roam starts by itself".
+[Unit]
+Description=Pi Roam
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Agents' commands get the places to look for programs from here: a service has fewer of them than a terminal.
+Environment=PATH=%h/.local/bin:%h/.composio:%h/.npm-global/bin:%h/.local/share/mise/shims:/usr/local/bin:/usr/bin
+ExecStart=%h/.local/bin/pi-roam start
+ExecStop=%h/.local/bin/pi-roam stop
+# What it prints holds a sign-in link for the owner: never in the journal.
+StandardOutput=null
+# Stopping this stops Pi Roam alone, never what its agents or terminals started.
+KillMode=process
+TimeoutStartSec=180
+
+[Install]
+WantedBy=graphical-session.target

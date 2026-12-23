@@ -1,0 +1,12 @@
+Automations for Pi Roam
+Copyright (c) Superdao. MIT.
+
+It contains code from:
+
+- ohmydsh `packages/triggers` 0.1.2 (MIT, Superdao): `engine/auth.ts`, `engine/prompt.ts`, `engine/util.ts`, `engine/watcher.ts`,
+  the templates' prompts and the tests ported from it. `licenses/ohmydsh-triggers.txt`.
+- `@deepseek-ai/dsh-util-time` 0.2.2-rc.5 (MIT, DeepSeek): `engine/recurrence/`, changed to use Node's own Temporal.
+  `licenses/dsh-util-time.txt`.
+- Google Material Symbols (Apache-2.0, Google), six icons as Elanor repackages them: `icons.tsx`. `licenses/material-symbols.txt`.
+
+It installs `rrule` 2.8.1 (BSD-3-Clause, Jakub Roztocil and Lars Schoning). `licenses/rrule.txt`.

@@ -1,0 +1,553 @@
+/* The Journal. Elanor's tokens only, so a theme's colours reach all of it. His sentences and the stories are set in the
+ * serif of Pi's prose; everything to press or tick is Pi's own type. */
+
+.page {
+	container: journal / inline-size;
+	display: flex;
+	flex-direction: column;
+	block-size: 100%;
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+.head {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	padding-block-end: var(--semantic-dimension-space-padding-small);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.body {
+	flex: 1;
+	min-block-size: 0;
+	overflow-y: auto;
+	scrollbar-gutter: stable;
+	padding-block: var(--semantic-dimension-space-padding-large) 4rem;
+	/* Room for a focus ring at the scrolling box's edges. */
+	padding-inline: 3px;
+}
+
+/* A check-in */
+
+.today,
+.checkIn {
+	inline-size: 100%;
+	max-inline-size: 35rem;
+	margin-inline: auto;
+}
+
+.day {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	margin-block-end: var(--semantic-dimension-space-gap-medium);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.sky {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+	margin-block-end: 1.25rem;
+	overflow: visible;
+}
+
+.horizon,
+.arc {
+	fill: none;
+	stroke: var(--semantic-color-border-secondary);
+	stroke-width: 1.5;
+}
+
+.dot {
+	fill: var(--semantic-color-border-secondary);
+}
+
+.dot[data-passed],
+.sun {
+	fill: var(--semantic-color-border-warning);
+}
+
+.sun {
+	transition:
+		cx 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+		cy 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.checkIn p,
+.checkIn output {
+	display: block;
+	margin-block: 0 0.75rem;
+}
+
+.hello,
+.title,
+.quote,
+.quoteSmall,
+.tale,
+.fill,
+.boardTitle {
+	font-family: var(--semantic-font-family-prose, ui-serif, Georgia, serif);
+	font-weight: 400;
+	text-wrap: pretty;
+}
+
+.hello,
+.title,
+.quote,
+.boardTitle {
+	margin: 0 0 0.75rem;
+	text-wrap: balance;
+}
+
+.hello {
+	font-size: clamp(1.75rem, 5cqi, 2.25rem);
+	line-height: 1.18;
+}
+
+.title {
+	font-size: 1.5rem;
+	line-height: 1.28;
+}
+
+.checkIn .quote {
+	margin-block-end: 1.125rem;
+	font-size: 1.5rem;
+	line-height: 1.4;
+}
+
+.quoteSmall {
+	font-size: 1.1875rem;
+	line-height: 1.45;
+}
+
+.hello:focus-visible,
+.title:focus-visible,
+.quote:focus-visible {
+	outline: none;
+}
+
+.tale {
+	font-size: 1.1875rem;
+	line-height: 1.6;
+}
+
+.how {
+	line-height: 1.6;
+}
+
+.quiet,
+.choiceLabel {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.bad {
+	color: var(--semantic-color-text-negative);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+.link {
+	color: var(--semantic-color-text-link);
+	vertical-align: -3px;
+}
+
+.aside {
+	margin-block: 1.125rem;
+	padding-block-start: 0.875rem;
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.answer {
+	color: var(--semantic-color-text-information);
+	line-height: 1.6;
+	white-space: pre-line;
+}
+
+.nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	margin-block-start: 1.75rem;
+}
+
+.navEnd {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.area {
+	inline-size: 100%;
+	min-block-size: 8.5rem;
+	line-height: 1.55;
+	field-sizing: content;
+}
+
+/* The two halves of the promise's sentence. */
+.fill {
+	display: flex;
+	align-items: baseline;
+	gap: 0.75rem;
+	margin-block-end: 0.75rem;
+	font-size: 1.3125rem;
+}
+
+.fill label {
+	flex: none;
+	inline-size: 3.5rem;
+}
+
+.fill > :last-child {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.choice {
+	min-inline-size: 0;
+	margin: 1.125rem 0;
+	padding: 0;
+	border: 0;
+}
+
+.choiceLabel {
+	display: block;
+	padding: 0;
+	margin-block-end: 0.5rem;
+}
+
+.unseen {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.option {
+	min-block-size: 2.5rem;
+	padding: 0.375rem 0.875rem;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	cursor: pointer;
+}
+
+.option:hover,
+.tick:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.option[aria-pressed="true"] {
+	border-color: transparent;
+	background: var(--semantic-color-background-fill-selected);
+	color: var(--semantic-color-text-on-primary-fill);
+}
+
+.option:focus-visible,
+.tick:focus-visible,
+button.cell:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+
+.tick {
+	display: flex;
+	align-items: center;
+	gap: 0.875rem;
+	inline-size: 100%;
+	min-block-size: 3.125rem;
+	padding: 0.625rem 0.375rem;
+	border: 0;
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	background: none;
+	color: inherit;
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	cursor: pointer;
+}
+
+.mark {
+	display: grid;
+	flex: none;
+	place-items: center;
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+	border: 2px solid var(--semantic-color-border-primary);
+	border-radius: 50%;
+}
+
+.mark svg {
+	inline-size: 0.875rem;
+	opacity: 0;
+}
+
+.mark path {
+	fill: none;
+	stroke: var(--semantic-color-background-canvas);
+	stroke-width: 2.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.tick[aria-pressed="true"] .mark {
+	border-color: var(--semantic-color-border-positive);
+	background: var(--semantic-color-border-positive);
+}
+
+.tick[aria-pressed="true"] .mark svg {
+	opacity: 1;
+}
+
+.timer {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	min-block-size: 5rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.breath {
+	flex: none;
+	inline-size: 3.5rem;
+	block-size: 3.5rem;
+	border-radius: 50%;
+	background: var(--semantic-color-background-fill-secondary-information);
+	transform: scale(0.72);
+}
+
+/* Four seconds in, six out. */
+.breath[data-runs] {
+	animation: breath 10s ease-in-out infinite;
+}
+
+@keyframes breath {
+	0%,
+	100% {
+		transform: scale(0.72);
+	}
+
+	40% {
+		transform: scale(1.1);
+	}
+}
+
+/* The Board */
+
+.board {
+	display: grid;
+	gap: 2.25rem 3rem;
+	inline-size: 100%;
+	max-inline-size: 62rem;
+	margin-inline: auto;
+}
+
+@container journal (width >= 46rem) {
+	.board {
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	}
+}
+
+.board > * {
+	min-inline-size: 0;
+}
+
+.board > .bad {
+	grid-column: 1 / -1;
+}
+
+.column {
+	display: grid;
+	align-content: start;
+	gap: 2.25rem;
+}
+
+.boardTitle {
+	font-size: 1.375rem;
+	line-height: 1.3;
+}
+
+.board p {
+	margin: 0;
+}
+
+.habit {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: baseline;
+	gap: 0.25rem 0.75rem;
+	margin-block-end: 0.875rem;
+}
+
+.cells {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: repeat(30, minmax(0, 1fr));
+	gap: clamp(2px, 0.4cqi, 4px);
+}
+
+.cell {
+	display: block;
+	aspect-ratio: 1;
+	inline-size: 100%;
+	max-inline-size: 1.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 3px;
+	background: none;
+}
+
+.cell[data-is="done"] {
+	background: var(--semantic-color-border-positive);
+}
+
+.cell[data-is="notTicked"] {
+	box-shadow: inset 0 0 0 1.5px var(--semantic-color-border-secondary);
+}
+
+.cell[data-is="nothing"] {
+	background: radial-gradient(circle, var(--semantic-color-border-secondary) 0 1.6px, transparent 2px);
+}
+
+.cell[data-is="today"] {
+	box-shadow: inset 0 0 0 2px var(--semantic-color-focus-ring);
+}
+
+button.cell {
+	position: relative;
+	cursor: pointer;
+}
+
+/* A finger needs more than a small square. */
+button.cell::after {
+	position: absolute;
+	inset: -0.75rem -0.375rem;
+	content: "";
+}
+
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem 1.125rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.legend span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+}
+
+.legend .cell {
+	inline-size: 0.8125rem;
+}
+
+.promise {
+	display: grid;
+	grid-template-columns: 3.75rem minmax(0, 1fr);
+	align-items: baseline;
+	gap: 0.25rem 0.625rem;
+	padding-block: 0.75rem;
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	overflow-wrap: anywhere;
+}
+
+.promise .choice {
+	margin-block: 0.5rem 0.25rem;
+}
+
+.went {
+	display: inline-block;
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+	margin-inline-end: 0.5rem;
+	border-radius: 50%;
+	background: var(--semantic-color-border-primary);
+}
+
+.went[data-is="yes"] {
+	background: var(--semantic-color-border-positive);
+}
+
+.went[data-is="partly"] {
+	background: var(--semantic-color-border-warning);
+}
+
+.board .pattern {
+	padding-block: 0.75rem;
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.board .pattern + .quiet {
+	margin-block-start: 0.75rem;
+}
+
+/* The settings and the sidebar */
+
+.times {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.times > div {
+	flex: 1 1 6rem;
+}
+
+.rail {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+}
+
+.due {
+	display: inline-block;
+	flex: none;
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+	border-radius: 50%;
+	background: var(--semantic-color-border-warning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sun {
+		transition: none;
+	}
+
+	.breath[data-runs] {
+		animation: none;
+	}
+}
+
+.unfinished {
+	margin-block-end: var(--semantic-dimension-space-gap-medium);
+	padding: 0.75rem 0.875rem;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.unfinished p {
+	margin: 0 0 0.625rem;
+}

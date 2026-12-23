@@ -1,0 +1,38 @@
+/* Studio's look: Pi's own controls (Elanor), and these sheets for what it has none for: `stk-` a few controls, `sv-` the page, `svp-` the prompt
+ * box, `svs-` the results, `svm-` editing, `svgal-` the Gallery, `st-` the cards in a chat. */
+@import "./core/src/kit/kit.css";
+@import "./core/src/client/page/page.css";
+@import "./core/src/client/prompt/prompt.css";
+@import "./core/src/client/stage/stage.css";
+@import "./core/src/client/modes/modes.css";
+@import "./core/src/client/gallery/gallery.css";
+@import "./core/src/client/workbench/studio.css";
+
+/* As high as the room it is given, never as its content: a basis of 0px, since a pane beside a chat has only a least height and a share of that
+ * (`0%`, `100%`) counts as the content's, which made the page as long as the whole Gallery. */
+.studio-host {
+	display: flex;
+	flex: 1 1 0px;
+	flex-direction: column;
+	block-size: 100%;
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+.studio-host > .sv-page {
+	flex: 1 1 0px;
+	min-block-size: 0;
+}
+
+/* A Settings row's buttons at its end. */
+.studio-ends {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+	justify-content: flex-end;
+}
+
+/* The sidebar has a button for Studio: the row of the thing behind it would be a second one. */
+/* A thing's own item only: a project's, a session's or a fold's item around it must stay. */
+li[data-coding-item]:not([data-coding-item-of]):has([data-studio-own-row]) {
+	display: none;
+}

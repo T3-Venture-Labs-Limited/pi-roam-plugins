@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "superdao.studio",
+	"version": "0.2.0",
+	"title": "Studio",
+	"requires": ["superdao.secrets"],
+	"description": "Make, edit and organise images, video and speech: a composer, a searchable gallery, a mask editor, jobs with their cost, and tools for your agents."
+}
