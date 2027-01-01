@@ -4,8 +4,9 @@ import { nul, obj, oneOf, Server, type Static, str, union } from "@earendil-work
 import { omarchyThemePlugin } from "./plugin.ts";
 
 const Hex = str({ pattern: "^#[0-9a-f]{6}$" });
+const Family = str({ pattern: "^[A-Za-z0-9][A-Za-z0-9 .+-]{0,99}$" });
 
-/** The colours the page's are made from, each `#rrggbb`. */
+/** Resolved palette and optional desktop styling. Send names, never font files or executable theme code. */
 export const Colors = obj({
 	background: Hex,
 	foreground: Hex,
@@ -19,6 +20,11 @@ export const Colors = obj({
 	magenta: Hex,
 	brown: Hex,
 	muted: Hex,
+	surface: union([Hex, nul()]),
+	fill: union([Hex, nul()]),
+	ui: union([Family, nul()]),
+	mono: union([Family, nul()]),
+	rounding: union([str({ pattern: "^([0-9]|[1-3][0-9]|40)$" }), nul()]),
 });
 
 /** The colours the page's are made from (see `Colors`). */
@@ -26,8 +32,8 @@ export type Colors = Static<typeof Colors>;
 
 /** The palette of the Omarchy theme set now; `null` on a machine without Omarchy or while its theme can't be read. */
 export const OmarchyPalette = omarchyThemePlugin.remote("palette", {
-	version: 1,
-	params: {},
+	version: 2,
+	params: { finish: oneOf("palette", "full") },
 	hostAddress: () => Server(),
 	admission: obj({}),
 	state: { colors: union([Colors, nul()]) },

@@ -47,8 +47,10 @@ export function pageTheme(colors: Colors): PageTheme {
 	// colour in the light.
 	const ink = readable(foreground, [canvas], 7, far);
 	const tint = (amount: number) => mix(canvas, ink, amount);
-	const surface = dark ? mix(canvas, near, 0.2) : tint(0.03);
-	const fill = tint(0.08);
+	const usable = (color: string | null, fallback: string) =>
+		color && contrast(color, ink) >= 7 && contrast(color, canvas) <= 1.5 ? color : fallback;
+	const surface = usable(colors.surface, dark ? mix(canvas, near, 0.2) : tint(0.03));
+	const fill = usable(colors.fill, tint(0.08));
 	const fillHover = tint(0.12);
 	const grounds = [canvas, surface, fill, fillHover];
 	set("background-canvas", canvas);

@@ -4,6 +4,7 @@
 import { useHeld } from "@earendil-works/pi-roam/v1/web";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useLayoutEffect, useMemo } from "react";
+import { applyDetails, FinishOmarchy } from "./appearance.ts";
 import { FollowOmarchy, OmarchyPalette } from "./contract.ts";
 import { remember } from "./remembered.ts";
 import { type PageTheme, pageTheme } from "./tokens.ts";
@@ -17,11 +18,15 @@ const HERE = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/.test(location.hostname);
 const CHROME_THEME = "pi.chrome.remembered-theme";
 
 export function OmarchyThemeHold() {
+	const [finish] = usePreference(FinishOmarchy);
 	const [follow] = usePreference(FollowOmarchy);
-	const hold = useHeld(OmarchyPalette, {}, COLORS);
+	const hold = useHeld(OmarchyPalette, { finish }, COLORS);
 	const colors = hold.kind === "ready" ? hold.held.data.colors : undefined;
 	const wanted = follow === "everywhere" || (follow === "here" && HERE);
 	const theme = useMemo(() => (colors ? pageTheme(colors) : undefined), [colors]);
+	useLayoutEffect(() => {
+		if (wanted && colors && finish === "full") return applyDetails(document.documentElement.style, colors);
+	}, [colors, wanted, finish]);
 	// Until the palette answers, what the head script drew stays.
 	const known = !wanted || colors !== undefined;
 	useLayoutEffect(() => {

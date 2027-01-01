@@ -1,6 +1,7 @@
 // Reads an Omarchy `colors.toml` as Omarchy does (its short names, ANSI names and fallbacks). From ohmydsh's
 // packages/theme (MIT, Superdao), less what Pi doesn't use.
 
+import { desktopDetails } from "./appearance.ts";
 import { isHex, mix, normal } from "./color.ts";
 import type { Colors } from "./contract.ts";
 
@@ -15,7 +16,7 @@ function parseToml(text: string): ReadonlyMap<string, string> {
 }
 
 /** The palette in `text`, a `colors.toml`; `undefined` without a usable background and foreground. */
-export function paletteOf(text: string): Colors | undefined {
+export function paletteOf(text: string, full = false, shell = "", hypr = "", fonts = ""): Colors | undefined {
 	const raw = parseToml(text);
 	const get = (...names: string[]): string | undefined => {
 		const value = names.map((name) => raw.get(name)).find(isHex);
@@ -29,6 +30,9 @@ export function paletteOf(text: string): Colors | undefined {
 	const orange = get("orange") ?? yellow;
 	return {
 		background,
+		...desktopDetails(shell, hypr, fonts),
+		surface: full ? (get("dark_background") ?? null) : null,
+		fill: full ? (get("lighter_background") ?? null) : null,
 		foreground,
 		accent: get("accent") ?? blue,
 		red: get("red", "color1") ?? "#cc3333",
