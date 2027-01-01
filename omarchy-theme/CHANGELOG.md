@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Linux desktops can follow the theme through a reverse proxy without switching every device to Omarchy.
+
 ### Changed
 
 - README redone as a project page with pictures and a short demo.

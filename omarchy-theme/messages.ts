@@ -6,6 +6,7 @@ export const messages = omarchyThemePlugin.messages({
 		follow: "Omarchy colours",
 		followHint: "Pi takes its colours from the Omarchy theme of the machine it runs on.",
 		here: "This computer",
+		linux: "Linux desktops",
 		everywhere: "Everywhere",
 		off: "Off",
 	},
