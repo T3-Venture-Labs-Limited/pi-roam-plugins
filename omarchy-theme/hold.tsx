@@ -5,7 +5,8 @@ import { useHeld } from "@earendil-works/pi-roam/v1/web";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useLayoutEffect, useMemo } from "react";
 import { FollowOmarchy, OmarchyPalette } from "./contract.ts";
-import { remember } from "./remembered.ts";
+import { applyColours } from "./inline.ts";
+import { clearFirstPaint, remember } from "./remembered.ts";
 import { type PageTheme, pageTheme } from "./tokens.ts";
 
 const COLORS = ["colors"] as const;
@@ -26,9 +27,10 @@ export function OmarchyThemeHold() {
 	const known = !wanted || colors !== undefined;
 	useLayoutEffect(() => {
 		if (!known) return;
+		if (clearFirstPaint(document.documentElement)) restoreScheme();
 		const drawn = wanted ? theme : undefined;
 		remember(drawn);
-		if (drawn === undefined) return undraw();
+		if (drawn === undefined) return;
 		return draw(drawn);
 	}, [known, wanted, theme]);
 	return null;
@@ -37,7 +39,7 @@ export function OmarchyThemeHold() {
 /** Puts `theme` on the page and keeps its light or dark there over the person's; answers what takes it off. */
 function draw({ scheme, tokens }: PageTheme): () => void {
 	const root = document.documentElement;
-	for (const [name, value] of Object.entries(tokens)) root.style.setProperty(name, value);
+	const restore = applyColours(root.style, tokens);
 	const bar = document.createElement("meta");
 	bar.name = "theme-color";
 	bar.content = tokens["--semantic-color-background-canvas"] ?? "";
@@ -51,15 +53,20 @@ function draw({ scheme, tokens }: PageTheme): () => void {
 	return () => {
 		kept.disconnect();
 		bar.remove();
-		undraw();
+		restore();
+		restoreScheme();
 	};
 }
 
-/** Takes every colour of ours off the page and gives the person's own light or dark back. */
-function undraw(): void {
+/** Give the person’s own light or dark back. */
+function restoreScheme(): void {
 	const root = document.documentElement;
-	for (const name of [...root.style]) if (name.startsWith("--semantic-color-")) root.style.removeProperty(name);
-	const own = localStorage.getItem(CHROME_THEME);
+	let own: string | null = null;
+	try {
+		own = localStorage.getItem(CHROME_THEME);
+	} catch {
+		// Use the system scheme when storage is unavailable.
+	}
 	if (own === "light" || own === "dark") root.dataset.colorScheme = own;
 	else delete root.dataset.colorScheme;
 }
