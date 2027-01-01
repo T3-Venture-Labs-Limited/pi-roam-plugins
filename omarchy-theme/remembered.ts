@@ -22,10 +22,26 @@ export const HEAD_SCRIPT = `(() => {
 		const kept = JSON.parse(localStorage.getItem(${JSON.stringify(REMEMBERED)}));
 		if (kept === null || (kept.scheme !== "light" && kept.scheme !== "dark")) return;
 		const root = document.documentElement;
+		const applied = root[Symbol.for(${JSON.stringify(REMEMBERED)})] = new Map();
 		for (const [name, value] of Object.entries(kept.tokens)) {
-			if (/^--semantic-color-[a-z0-9-]+$/.test(name) && /^(#[0-9a-f]{6}|rgba\\([0-9., ]+\\))$/.test(value))
+			if (/^--semantic-color-[a-z0-9-]+$/.test(name) && /^(#[0-9a-f]{6}|rgba\\([0-9., ]+\\))$/.test(value) && !root.style.getPropertyValue(name)) {
 				root.style.setProperty(name, value);
+				applied.set(name, value);
+			}
 		}
 		root.dataset.colorScheme = kept.scheme;
 	} catch {}
 })();`;
+
+// The head script runs before the page hold. Remove its temporary colours before taking the live snapshot.
+const firstPaint = Symbol.for(REMEMBERED);
+export function clearFirstPaint(root: HTMLElement & { [firstPaint]?: Map<string, string> }): boolean {
+	const applied = root[firstPaint];
+	if (!applied) return false;
+	delete root[firstPaint];
+	for (const [name, value] of applied) {
+		if (root.style.getPropertyValue(name) === value && !root.style.getPropertyPriority(name))
+			root.style.removeProperty(name);
+	}
+	return true;
+}
