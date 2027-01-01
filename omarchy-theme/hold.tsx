@@ -5,9 +5,9 @@ import { useHeld } from "@earendil-works/pi-roam/v1/web";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useLayoutEffect, useMemo } from "react";
 import { FollowOmarchy, OmarchyPalette } from "./contract.ts";
-import { followsHere } from "./follow.ts";
 import { remember } from "./remembered.ts";
 import { type PageTheme, pageTheme } from "./tokens.ts";
+import { followsHere } from "./where.ts";
 
 const COLORS = ["colors"] as const;
 

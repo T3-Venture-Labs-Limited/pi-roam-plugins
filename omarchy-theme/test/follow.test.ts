@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { FollowOmarchy } from "../contract.ts";
-import { followsHere } from "../follow.ts";
+import { followsHere } from "../where.ts";
 
 const desktop = "Mozilla/5.0 (X11; Linux x86_64)";
 const proxy = "roam.example.org";
