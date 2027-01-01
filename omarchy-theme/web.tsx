@@ -8,6 +8,7 @@ import {
 	preferenceView,
 	usePreference,
 } from "@earendil-works/pi-roam/v1/web/preferences";
+import { FinishOmarchy } from "./appearance.ts";
 import { FOLLOWS, FollowOmarchy } from "./contract.ts";
 import { OmarchyThemeHold } from "./hold.tsx";
 import { messages } from "./messages.ts";
@@ -22,6 +23,13 @@ export default defineFacet((_host, self) => {
 		group: { namespace: "pi.chrome", key: "appearance", params: [] },
 		component: FollowPicker,
 	});
+	preferenceView(self, {
+		preference: FinishOmarchy,
+		title: messages.message("finish"),
+		description: messages.message("finishHint"),
+		group: { namespace: "pi.chrome", key: "appearance", params: [] },
+		component: FinishPicker,
+	});
 	self.contribute(Translations, messages.translations);
 });
 
@@ -35,6 +43,20 @@ function FollowPicker(named: PreferenceControlProps) {
 			onPick={set}
 			options={FOLLOWS.map((value) => ({ value, label: t(value) }))}
 			value={follow}
+			{...named}
+		/>
+	);
+}
+
+function FinishPicker(named: PreferenceControlProps) {
+	const [finish, set] = usePreference(FinishOmarchy);
+	const { t } = useMessages(messages);
+	return (
+		<PreferenceChoice
+			data={{ "data-preference-choice": FinishOmarchy.name }}
+			onPick={set}
+			options={(["palette", "full"] as const).map((value) => ({ value, label: t(value) }))}
+			value={finish}
 			{...named}
 		/>
 	);

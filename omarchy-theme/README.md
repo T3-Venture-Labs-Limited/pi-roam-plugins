@@ -67,6 +67,10 @@ Each person chooses under Preferences, Appearance, **Omarchy colours**:
 
 Light or dark comes from the theme's background colour; your own Theme setting comes back when the Omarchy colours are off.
 
+**Omarchy styling** defaults to **Colours only**. Choose **Full** to also use the theme’s panel colours where contrast allows, its shell and terminal fonts and its window rounding (up to 16px). Missing settings leave Pi’s defaults in place. Fonts must be available to the browser.
+
+Full reads the generated `shell.toml`, `hyprland.lua` and `unpacked/fontconfig.conf` as text. The page receives only colours, simple font names and a corner radius. No Lua runs and no font files are served.
+
 ## Good to know
 
 - It only reads Omarchy's theme folder and never writes there. It adds no agent tools.
@@ -81,7 +85,7 @@ Light or dark comes from the theme's background colour; your own Theme setting c
 <br>
 
 1. The server reads `theme/colors.toml` in Omarchy's current-theme folder and watches that folder. It reads again shortly after a change.
-2. It reduces the file to twelve base colours and sends them to each open page. Without a readable background and foreground colour, it
+2. It reduces the file to twelve base colours (plus optional details in Full) and sends them to each open page. Without a readable background and foreground colour, it
    sends none and Pi keeps its own colours. Other missing colours get a fallback.
 3. The page builds Pi's colour set from them and puts it over Pi's own.
 4. The browser remembers the last result, so the next page starts in those colours straight away instead of flashing Pi's own.

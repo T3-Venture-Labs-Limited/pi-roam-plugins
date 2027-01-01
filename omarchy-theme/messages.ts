@@ -8,5 +8,9 @@ export const messages = omarchyThemePlugin.messages({
 		here: "This computer",
 		everywhere: "Everywhere",
 		off: "Off",
+		finish: "Omarchy styling",
+		finishHint: "Full also follows panel colours, fonts and corners when available.",
+		full: "Full",
+		palette: "Colours only",
 	},
 });

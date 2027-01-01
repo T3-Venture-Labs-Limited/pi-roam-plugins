@@ -22,16 +22,21 @@ export function omarchyFolder(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 /** Tells `changed` the palette in `folder` now and after each switch (`undefined`: none to read); answers its stop. */
-export function followOmarchy(folder: string, changed: (colors: Colors | undefined) => void): () => void {
+export function followOmarchy(folder: string, changed: (colors: Colors | undefined) => void, full = false): () => void {
 	let watcher: FSWatcher | undefined;
 	let timer: NodeJS.Timeout | undefined;
 	let stopped = false;
 	let reads = 0;
 	const read = async () => {
 		const mine = ++reads;
-		const text = await readFile(join(folder, "theme", "colors.toml"), "utf8").catch(() => undefined);
+		const [text, shell, hypr, fonts] = await Promise.all(
+			(full ? ["colors.toml", "shell.toml", "hyprland.lua", "unpacked/fontconfig.conf"] : ["colors.toml"]).map(
+				(file) => readFile(join(folder, "theme", file), "utf8").catch(() => undefined),
+			),
+		);
 		// A read overtaken by a later one, or by the stop, says nothing.
-		if (!stopped && mine === reads) changed(text === undefined ? undefined : paletteOf(text));
+		if (!stopped && mine === reads)
+			changed(text === undefined ? undefined : paletteOf(text, full, shell, hypr, fonts));
 	};
 	const later = (ms: number, run: () => void) => {
 		clearTimeout(timer);
