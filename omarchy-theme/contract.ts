@@ -33,14 +33,15 @@ export const OmarchyPalette = omarchyThemePlugin.remote("palette", {
 	state: { colors: union([Colors, nul()]) },
 });
 
-/** Where a person's pages follow the Omarchy theme: in a browser on Pi's own machine, everywhere, or nowhere. */
-export type Follow = "here" | "everywhere" | "off";
+/** Where a person's pages follow the Omarchy theme: by address, by browser, everywhere, or nowhere. */
+export type Follow = "here" | "linux" | "everywhere" | "off";
 
-export const FOLLOWS: readonly Follow[] = ["here", "everywhere", "off"];
+export const FOLLOWS: readonly Follow[] = ["here", "linux", "everywhere", "off"];
 
 /** The person's choice, for all of their pages. */
 export const FollowOmarchy = omarchyThemePlugin.preference<Follow>("follow", {
-	version: 1,
-	schema: oneOf("here", "everywhere", "off"),
+	version: 2,
+	schema: oneOf("here", "linux", "everywhere", "off"),
 	default: "here",
+	migrate: (old) => (old === "everywhere" || old === "off" ? old : "here"),
 });

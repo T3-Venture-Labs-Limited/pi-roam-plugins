@@ -62,6 +62,7 @@ Each person chooses under Preferences, Appearance, **Omarchy colours**:
 | Choice | Effect |
 | --- | --- |
 | **This computer** (default) | Only when the page is opened at `localhost`, a `127.x.x.x` address or `[::1]`. A phone or another computer keeps Pi's own colours. |
+| **Linux desktops** | On any address, including a reverse proxy or Tailscale. Uses the browser’s user agent to recognise desktop Linux, so a phone using the same URL normally keeps Pi’s colours. This can include other Linux computers. |
 | **Everywhere** | On all your devices. |
 | **Off** | Pi's own colours. |
 
